@@ -140,7 +140,10 @@ const KEY="cv-sodio-v1";
 const blank=()=>({p:"",por:"",sp:"",s100:"",sello:""});
 const D={nom:"",ape:"",int:"",started:false,rows:[blank(),blank(),blank(),blank(),blank(),blank()],t:{},obs:{},game:"",chk:[0,0,0,0,0,0]};
 let timer=null;
-function save(){clearTimeout(timer);timer=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(D));}catch(e){}},300);}
+let wiped=false;
+function save(){clearTimeout(timer);timer=setTimeout(()=>{if(wiped)return;try{localStorage.setItem(KEY,JSON.stringify(D));}catch(e){}},300);}
+const flush=()=>{clearTimeout(timer);if(wiped)return;try{localStorage.setItem(KEY,JSON.stringify(D));}catch(e){}};
+window.addEventListener("pagehide",flush);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flush();});
 function load(){try{const r=localStorage.getItem(KEY);if(!r)return false;const o=JSON.parse(r);if(!o||!o.started||!Array.isArray(o.rows))return false;Object.assign(D,o);while(D.rows.length<6)D.rows.push(blank());return true;}catch(e){return false;}}
 const num=s=>{const m=String(s||"").replace(",",".").match(/\d+(\.\d+)?/);return m?parseFloat(m[0]):NaN;};
 const fmt=n=>Number.isInteger(n)?String(n):String(Math.round(n*10)/10).replace(".",",");
@@ -290,7 +293,7 @@ function buildSummary(b){
   row.append(cp,d1,d2,ml);b.append(row,st);
   b.appendChild(h("p","priv","Esta página no envía nada por su cuenta: ustedes deciden si comparten este resumen y con quién."));
   const clr=h("button","alt","Borrar lo guardado y empezar de nuevo");
-  clr.onclick=()=>{clr.hidden=true;const w=h("p","note","Se va a borrar todo lo escrito en este dispositivo. ");const y=h("button","","Sí, borrar todo");y.onclick=()=>{try{localStorage.removeItem(KEY);}catch(e){}location.reload();};const n=h("button","alt","Cancelar");n.onclick=()=>{w.remove();clr.hidden=false;};w.append(y,n);b.appendChild(w);};
+  clr.onclick=()=>{clr.hidden=true;const w=h("p","note","Se va a borrar todo lo escrito en este dispositivo. ");const y=h("button","","Sí, borrar todo");y.onclick=()=>{wiped=true;try{localStorage.removeItem(KEY);}catch(e){}location.reload();};const n=h("button","alt","Cancelar");n.onclick=()=>{w.remove();clr.hidden=false;};w.append(y,n);b.appendChild(w);};
   b.appendChild(clr);
 }
 

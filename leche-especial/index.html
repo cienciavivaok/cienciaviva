@@ -136,7 +136,10 @@ const h=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==un
 const KEY="cv-leche-v1";
 const D={nom:"",ape:"",int:"",started:false,t:{},fmt:"",chk:[0,0,0]};
 let timer=null;
-function save(){clearTimeout(timer);timer=setTimeout(()=>{try{localStorage.setItem(KEY,JSON.stringify(D));}catch(e){}},300);}
+let wiped=false;
+function save(){clearTimeout(timer);timer=setTimeout(()=>{if(wiped)return;try{localStorage.setItem(KEY,JSON.stringify(D));}catch(e){}},300);}
+const flush=()=>{clearTimeout(timer);if(wiped)return;try{localStorage.setItem(KEY,JSON.stringify(D));}catch(e){}};
+window.addEventListener("pagehide",flush);document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")flush();});
 function load(){try{const r=localStorage.getItem(KEY);if(!r)return false;const o=JSON.parse(r);if(!o||!o.started)return false;Object.assign(D,o);return true;}catch(e){return false;}}
 
 const Q1=[["a1","a. ¿A quiénes está destinada esta leche? ¿Por qué creen que se distribuye gratuitamente y se prohíbe su comercialización?"],["b1","b. ¿Qué información nos brindan las advertencias del envase sobre la forma de preparar y consumir el producto?"],["c1","c. ¿Por qué creen que se incorporan indicaciones específicas sobre el té, el mate y el tiempo de hervor?"],["d1","d. ¿Qué relación puede existir entre estas indicaciones y los nutrientes que contiene la leche?"]];
@@ -201,7 +204,7 @@ function buildSummary(b){
   row.append(cp,d1,ml);b.append(row,st);
   b.appendChild(h("p","priv","Esta página no envía nada por su cuenta: ustedes deciden si comparten este resumen y con quién."));
   const clr=h("button","alt","Borrar lo guardado y empezar de nuevo");
-  clr.onclick=()=>{clr.hidden=true;const w=h("p","note","Se va a borrar todo lo escrito en este dispositivo. ");const y=h("button","","Sí, borrar todo");y.onclick=()=>{try{localStorage.removeItem(KEY);}catch(e){}location.reload();};const n=h("button","alt","Cancelar");n.onclick=()=>{w.remove();clr.hidden=false;};w.append(y,n);b.appendChild(w);};
+  clr.onclick=()=>{clr.hidden=true;const w=h("p","note","Se va a borrar todo lo escrito en este dispositivo. ");const y=h("button","","Sí, borrar todo");y.onclick=()=>{wiped=true;try{localStorage.removeItem(KEY);}catch(e){}location.reload();};const n=h("button","alt","Cancelar");n.onclick=()=>{w.remove();clr.hidden=false;};w.append(y,n);b.appendChild(w);};
   b.appendChild(clr);
 }
 
