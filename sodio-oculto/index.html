@@ -123,7 +123,7 @@ table.tb{border-collapse:collapse;width:100%;min-width:760px}
     </div>
     <p class="msg" id="gmsg" role="alert"></p>
     <button id="go">Empezar</button>
-    <p class="priv">Esta página no envía nada por su cuenta. Mientras trabajan, lo que escriben se guarda automáticamente en este dispositivo para que puedan seguir otro día. Si usan una computadora compartida, al terminar usen el botón “Borrar lo guardado”.</p>
+    <p class="priv">Esta página no envía nada por su cuenta. Mientras trabajan, lo que escriben se guarda automáticamente en este dispositivo para que puedan seguir otro día. Si usan una computadora compartida, al terminar usen el botón "Borrar lo guardado".</p>
   </div>
 </section>
 
@@ -308,7 +308,7 @@ function showWork(restored){
     list(["Aceitunas, jamón o salsa de soja.","Pan lactal, galletitas dulces o cereales para el desayuno.","Quesos, caldos concentrados o sopas instantáneas.","Aderezos, snacks u otros productos que consuman habitualmente."]),h("p","","Observen sus rótulos y completen la siguiente tabla:"));
   const sc=h("div","sc");const tbl=h("div");tbl.id="tbl";sc.appendChild(tbl);b.appendChild(sc);
   const add=h("button","alt","Agregar un producto");add.onclick=()=>{if(D.rows.length<14){D.rows.push(blank());save();buildTable();}};b.appendChild(add);
-  b.appendChild(h("p","note","Para poder comparar los productos, utilicen el contenido de sodio cada 100 g o 100 ml. Si el rótulo no lo informa, calculen ese valor a partir de los datos de la porción: sodio por porción × 100 ÷ tamaño de la porción. El botón “Calcular” lo hace cuando completaron esos dos datos."));
+  b.appendChild(h("p","note","Para poder comparar los productos, utilicen el contenido de sodio cada 100 g o 100 ml. Si el rótulo no lo informa, calculen ese valor a partir de los datos de la porción: sodio por porción × 100 ÷ tamaño de la porción. El botón \"Calcular\" lo hace cuando completaron esos dos datos."));
   b.appendChild(h("h3","sub2","Gráfico de la tabla"));const ch=h("div","chart");ch.id="chart";b.appendChild(ch);
   W.appendChild(s);
   /* 2 */
