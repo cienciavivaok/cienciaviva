@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Energía nuclear: conocer para comprender, investigar y comunicar</title>
+<meta name="claude:search" content="Sitio educativo interactivo para estudiantes de 3.º año de secundaria sobre energía nuclear. Misión 1: analizar tres fragmentos de la miniserie Chernobyl, completar un cuadro comparativo, registrar preguntas de investigación y escribir una reflexión. Estética de laboratorio nocturno con azul oscuro, celeste y acentos naranja. Similar a una plataforma de misiones o campaña de investigación.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+:root{
+  --bg:#0a1730;--bg2:#10244a;--card:#f4f8fd;--ink:#0a1730;--muted:#4a5d7d;
+  --sky:#5cc8ff;--amber:#ffa62b;--line:#27406e;--ok:#2fbf8a;
+  --h:'Sora','Trebuchet MS',system-ui,sans-serif;--b:'Source Sans 3','Segoe UI',system-ui,sans-serif;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#17376f 0,transparent 60%),var(--bg);color:#e8f1ff;font:18px/1.6 var(--b);min-height:100vh}
+h1,h2,h3{font-family:var(--h);line-height:1.15;margin:0 0 .5em}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.wrap{max-width:920px;margin:0 auto;padding:20px 18px 90px}
+.sr{position:absolute;left:-9999px}
+/* top bar */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:rgba(10,23,48,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .in{max-width:920px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;gap:14px}
+.brand{font:700 15px var(--h);color:var(--sky);background:none;border:0;padding:4px 0;white-space:nowrap}
+.bar{flex:1;height:8px;background:var(--line);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sky),var(--amber));transition:width .5s}
+.plabel{font-size:14px;color:#a9bddf;white-space:nowrap}
+/* hero */
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center;padding:34px 0 10px}
+.hero h1{font-size:clamp(2.6rem,9vw,5rem);font-weight:800;letter-spacing:-.02em;margin-bottom:.15em}
+.hero .sub{font:600 clamp(1.1rem,3vw,1.5rem) var(--h);color:var(--sky);margin-bottom:1.2em}
+.atom{width:100%;max-width:300px;justify-self:center}
+.orb{transform-origin:150px 150px;animation:spin 14s linear infinite}
+.orb.b{animation-duration:20s;animation-direction:reverse}.orb.c{animation-duration:26s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.welcome{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;padding:20px 24px;margin:22px 0}
+.welcome h2{font-size:1.4rem;color:var(--amber)}
+.welcome p{max-width:68ch}
+.btn{display:inline-block;border:0;border-radius:10px;padding:14px 26px;font:800 1rem var(--h);letter-spacing:.02em;background:var(--amber);color:#2a1700;box-shadow:0 6px 0 #b86d00;transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translateY(2px);box-shadow:0 4px 0 #b86d00}
+.btn:active{transform:translateY(6px);box-shadow:0 0 0 #b86d00}
+.btn.ghost{background:transparent;color:#e8f1ff;border:2px solid var(--line);box-shadow:none;padding:12px 20px;font-weight:700}
+.btn.ghost:hover{border-color:var(--sky);transform:none}
+.btn.sm{padding:8px 14px;font-size:.9rem;box-shadow:none}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.card .btn.ghost{color:var(--ink);border-color:#8aa3cc}.card .btn.ghost:hover{border-color:#12408a;background:#e3f0ff}.card .btn{margin:4px 6px 4px 0}
+.card .saved{color:var(--muted)}.card .node{background:#eef5ff;color:var(--ink)}.card .node small{color:var(--muted)}.card .node .ck{color:#15805a}
+details{margin:8px 0;border:1px solid #c4d6ef;border-radius:8px;padding:8px 12px}summary{cursor:pointer;font-weight:600}
+a.btn{text-decoration:none}button.node{display:block;width:100%;text-align:left;cursor:pointer;color:inherit;font:inherit}button.node:hover{border-color:var(--amber)}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}.vcard{border:1px solid #c4d6ef;border-radius:12px;padding:14px}.vcard .video{margin:10px 0}.vcard iframe{width:100%;height:100%;border:0}
+.apt{border-left:6px solid var(--sky);background:#eef5ff;border-radius:8px;padding:6px 16px 10px;margin:12px 0}.apt h3{margin-top:.6em}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-weight:400}.chk input{width:22px;height:22px;margin-top:3px;accent-color:#12408a;flex:none}ul.dots{max-width:68ch;padding-left:1.2em}
+.meta.on{background:var(--amber);color:#2a1700}select.tx{min-height:0}
+.fld{border:1px solid #d3e1f5;border-radius:10px;padding:12px 16px;margin:12px 0}.fld textarea{min-height:70px}
+.cand{display:flex;gap:10px;align-items:center;justify-content:space-between;border-bottom:1px solid #d3e1f5;padding:6px 0}.cand span{flex:1}
+#menu{position:fixed;z-index:6;background:#0a1730;border:0 solid var(--line);display:flex;gap:4px}
+#menu button{background:none;border:0;color:#cfe0ff;text-align:left;border-radius:10px;font:inherit}
+#menu button:hover{background:rgba(255,255,255,.07)}
+#menu button.on{background:rgba(92,200,255,.16);color:#fff;box-shadow:inset 3px 0 0 var(--amber)}
+#menu .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--line);font:700 .85rem var(--h);flex:none}
+#menu .on .n{background:var(--amber);color:#2a1700}
+#menu .ck{color:var(--ok);font-weight:700}
+.steps{display:flex;gap:8px;overflow-x:auto;padding:10px 0 4px}
+.chip{flex:none;border:1px solid var(--line);background:transparent;color:#cfe0ff;border-radius:20px;padding:6px 14px;font-size:.9rem}
+.chip:hover{border-color:var(--sky)}.chip.on{background:var(--sky);color:#06203d;border-color:var(--sky);font-weight:600}
+@media(min-width:900px){body{padding-left:260px}#menu{top:0;bottom:0;left:0;width:260px;flex-direction:column;padding:calc(16px + env(safe-area-inset-top,0px)) 12px 16px;border-right-width:1px;overflow-y:auto}#menu button{display:flex;gap:10px;align-items:center;padding:10px 12px;font-size:.95rem;line-height:1.25}#menu .sh{display:none}}
+@media(max-width:899px){#menu{left:0;right:0;bottom:0;border-top-width:1px;overflow-x:auto;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}#menu button{flex:0 0 auto;width:92px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 4px;font-size:.72rem;text-align:center;line-height:1.15}#menu .lg{display:none}.wrap{padding-bottom:120px}.toast{bottom:calc(90px + env(safe-area-inset-bottom,0px))}}
+.path{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:10px}
+.node{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:rgba(255,255,255,.04)}
+.node.on{border-color:var(--sky)}.node.off{opacity:.55;border-style:dashed}
+.node b{font-family:var(--h)}.node small{display:block;color:#a9bddf}
+.node .ck{color:var(--ok);font-weight:700}
+/* mission */
+.card{background:var(--card);color:var(--ink);border-radius:16px;padding:26px 28px;margin:18px 0;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.card h2{font-size:1.6rem}.card h3{font-size:1.1rem;margin-top:1.2em}
+.card p{max-width:68ch}.muted{color:var(--muted)}
+.meta{display:inline-block;font:600 .85rem var(--h);background:#dcecff;color:#12408a;border-radius:20px;padding:3px 12px;margin:0 6px 8px 0}
+.warn,.note{border-left:6px solid var(--amber);background:#fff4df;border-radius:8px;padding:12px 16px;margin:16px 0;max-width:72ch}
+.note{border-color:var(--sky);background:#e3f4ff}
+.video{aspect-ratio:16/9;width:100%;background:#0a1730;border-radius:12px;overflow:hidden;display:grid;place-items:center;color:#a9bddf;text-align:center;border:2px dashed var(--line);margin:14px 0}
+.video video{width:100%;height:100%;background:#000}
+ol.qs{padding-left:1.3em;max-width:68ch}ol.qs li{margin:.4em 0}
+label{display:block;font-weight:600;margin:16px 0 6px}
+textarea{width:100%;font:inherit;color:var(--ink);background:#fff;border:2px solid #c4d6ef;border-radius:10px;padding:10px 12px;resize:vertical;min-height:90px}
+textarea:focus,input.tx:focus{border-color:var(--sky);outline:none;box-shadow:0 0 0 3px rgba(92,200,255,.35)}
+input.tx,select.tx{width:100%;font:inherit;color:var(--ink);background:#fff;border:2px solid #c4d6ef;border-radius:10px;padding:10px 12px}
+textarea.big{min-height:130px}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:22px;flex-wrap:wrap}
+.saved{font-size:.9rem;color:#a9bddf;min-height:1.4em;text-align:right}
+/* table */
+.tw{overflow-x:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;min-width:720px}
+th{font:700 .95rem var(--h);text-align:left;background:var(--bg2);color:#fff;padding:10px}
+td{vertical-align:top;padding:6px;border-bottom:1px solid #d3e1f5}
+td textarea{min-height:84px}
+tr.ex td{background:#fff4df;font-size:.95rem;padding:10px}
+.dl{white-space:nowrap}
+/* closing */
+.done{text-align:center}
+.done h2{font-size:clamp(1.8rem,6vw,2.8rem);color:var(--ink)}
+.check{margin:0 auto 12px;width:84px;height:84px;border-radius:50%;background:var(--ok);display:grid;place-items:center;animation:pop .5s}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+.pend{text-align:left;max-width:60ch;margin:0 auto}
+.pend li{margin:.4em 0}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--ok);color:#00261a;font-weight:700;padding:10px 20px;border-radius:30px;opacity:0;transition:.3s;z-index:9;pointer-events:none}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.banner{background:#ffe0e0;color:#5a0000;padding:8px 18px;text-align:center;font-size:.95rem}
+footer{margin-top:30px;font-size:.88rem;color:#a9bddf;max-width:70ch}
+footer button{background:none;border:0;color:var(--sky);text-decoration:underline;padding:0}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.atom{max-width:200px;order:-1}.card{padding:20px 18px}.plabel{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="banner"></div>
+<header class="top"><div class="in">
+  <button class="brand" id="home" aria-label="Ir al inicio">⚛ Energía nuclear</button>
+  <div class="bar" role="progressbar" aria-label="Progreso de la misión" aria-valuemin="0" aria-valuemax="100"><i id="fill"></i></div>
+  <span class="plabel" id="plabel"></span>
+</div></header>
+<nav id="menu" aria-label="Misiones del proyecto"></nav>
+<main class="wrap" id="app"></main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/* ============ 1. CONFIGURACIÓN (acá se cargan los videos) ============
+   Poné la ruta o el enlace de cada archivo, por ejemplo: "videos/escena1.mp4".
+   Si queda vacío, se muestra un espacio reservado. */
+const CONFIG = {
+  storageKey: 'energia-nuclear-v1',
+  videos: { escena1: '', escena2: '', escena3: '' },
+  /* Videos de consulta de la Misión 2 (enlaces originales, sin modificar). */
+  youtube: [
+    { id: 'qUyIMlko1m4', url: 'https://www.youtube.com/watch?v=qUyIMlko1m4' },
+    { id: 'zXAOD4_4Jhk', url: 'https://www.youtube.com/watch?v=zXAOD4_4Jhk' },
+    { id: 'TItqT0e2BGo', url: 'https://www.youtube.com/watch?v=TItqT0e2BGo' }
+  ]
+};
+
+/* ============ 2. CONTENIDO DE LAS MISIONES ============
+   Para sumar una misión nueva: agregá otro objeto a MISSIONS con sus pasos. */
+const SCENES = {
+  escena1: {
+    n: 1, title: '¿Cómo funciona un reactor nuclear?', ep: 'Episodio 2 – “Please Remain Calm”',
+    frag: 'Diálogo entre Shcherbina y Legásov en el que se explica el funcionamiento del reactor RBMK. Comienza cuando Shcherbina pregunta cómo funciona un reactor nuclear.',
+    intro: ['Para comprender qué ocurrió en Chernobyl, primero necesitamos entender qué sucede dentro de un reactor nuclear.','Prestá atención a la explicación de Legásov. ¿Qué procesos y componentes aparecen? ¿Qué relación existe entre la energía nuclear y la generación de electricidad?'],
+    qs: ['¿De dónde proviene la energía que utiliza una central nuclear?','¿Qué sucede durante la fisión de un núcleo de uranio?','¿Qué función cumplen los neutrones?','¿Por qué se utiliza grafito en el reactor que describe Legásov?','¿Cómo se transforma la energía liberada en electricidad?']
+  },
+  escena2: {
+    n: 2, title: 'La evacuación de Prípiat', ep: 'Episodio 2 – “Please Remain Calm”',
+    frag: 'Secuencia del anuncio por los altoparlantes y la evacuación de la población en colectivos.',
+    intro: ['Un accidente nuclear no involucra solamente lo que sucede dentro de una central. También puede tener consecuencias para las poblaciones cercanas y el ambiente.','Observá cómo se organiza la evacuación y qué información reciben los habitantes.'],
+    qs: ['¿Por qué se decide evacuar la ciudad?','¿Qué información reciben sus habitantes?','¿Qué riesgos se intentan reducir mediante la evacuación?','¿Por qué es importante que las autoridades comuniquen información clara durante una emergencia?','¿Qué medidas de protección imaginan que pueden aplicarse ante un accidente de este tipo?']
+  },
+  escena3: {
+    n: 3, title: 'El yodo y la protección de la tiroides', ep: 'Episodio 2 – “Please Remain Calm”',
+    frag: 'Conversación entre Ulana Khomyuk y el funcionario Garanin, en la que se menciona el yodo estable y la absorción de yodo radiactivo por la tiroides.',
+    intro: ['En determinadas emergencias nucleares se puede recomendar el uso de pastillas de yodo. Pero ¿por qué? ¿Qué relación existe entre el yodo y la glándula tiroides?','Observá el fragmento y registrá las ideas que aparecen. Más adelante investigaremos si estas explicaciones son correctas y cuáles son sus alcances.'],
+    qs: ['¿Por qué se menciona el yodo en una emergencia nuclear?','¿Qué relación tiene el yodo con la glándula tiroides?','¿Qué diferencia puede existir entre el yodo estable y el yodo radiactivo?','¿Las pastillas de yodo protegen frente a cualquier tipo de radiación?'],
+    aviso: 'Las pastillas de yoduro de potasio no protegen frente a todos los tipos de radiación ni deben tomarse por decisión propia. Su administración depende de las indicaciones de las autoridades sanitarias.'
+  }
+};
+const MISSIONS = [{
+  id: 'm1', title: 'Misión 1: Chernobyl', name: 'Chernobyl', short: 'Chernobyl',
+  steps: [
+    {id:'intro', label:'Introducción', render:'intro'},
+    {id:'escena1', label:'Escena 1', render:'scene', scene:'escena1'},
+    {id:'escena2', label:'Escena 2', render:'scene', scene:'escena2'},
+    {id:'escena3', label:'Escena 3', render:'scene', scene:'escena3'},
+    {id:'actividad', label:'Cuadro comparativo', render:'table'},
+    {id:'preguntas', label:'Preguntas', render:'questions'},
+    {id:'reflexion', label:'Mi punto de partida', render:'reflection'},
+    {id:'cierre', label:'Cierre', render:'closing'}
+  ]
+}, {
+  id: 'm2', title: 'Misión 2: Del átomo a la electricidad', name: 'Del átomo a la electricidad', short: 'Átomo y electricidad',
+  steps: [
+    {id:'m2-desafio', label:'El desafío', render:'infoIntro'},
+    {id:'m2-guia', label:'Videos y orientaciones', render:'infoGuide'},
+    {id:'m2-plan', label:'Planificador', render:'infoPlan'},
+    {id:'m2-cierre', label:'Cierre', render:'infoClose'}
+  ]
+}, {
+  id: 'm3', title: 'Misión 3: Conocemos Atucha', name: 'Conocemos Atucha', short: 'Atucha',
+  steps: [
+    {id:'m3-antes', label:'Antes de salir', render:'visAntes'},
+    {id:'m3-libreta', label:'Libreta de campo', render:'visLibreta'},
+    {id:'m3-preguntas', label:'Preguntas y respuestas', render:'visQA'},
+    {id:'m3-bitacora', label:'Bitácora', render:'visBitacora'},
+    {id:'m3-reflexion', label:'Relacionamos la visita', render:'visReflexion'},
+    {id:'m3-cierre', label:'Cierre', render:'visCierre'}
+  ]
+}, {
+  id: 'm4', title: 'Misión 4: La tecnología nuclear en nuestra vida cotidiana', name: 'La tecnología nuclear en nuestra vida cotidiana', short: 'Tecnología nuclear',
+  steps: [
+    {id:'m4-antes', label:'Antes de la entrevista', render:'apAntes'},
+    {id:'m4-preguntas', label:'Preguntas para el especialista', render:'apPreguntas'},
+    {id:'m4-durante', label:'Durante la entrevista', render:'apDurante'},
+    {id:'m4-nota', label:'Nuestra nota', render:'apNota'},
+    {id:'m4-cierre', label:'Cierre', render:'apCierre'}
+  ]
+}, {
+  id: 'm5', title: 'Misión final: ¡Publicamos nuestra revista científica!', name: '¡Publicamos nuestra revista científica!', short: 'Revista',
+  steps: [
+    {id:'m5-recorrido', label:'Recuperamos nuestro recorrido', render:'zRecupera'},
+    {id:'m5-equipo', label:'Equipo editorial', render:'zEquipo'},
+    {id:'m5-diseno', label:'Diseñamos la revista', render:'zDiseno'},
+    {id:'m5-publicamos', label:'Publicamos y compartimos', render:'zPublica'},
+    {id:'m5-reflexion', label:'Cerramos el recorrido', render:'zReflexion'},
+    {id:'m5-cierre', label:'Cierre', render:'zCierre'}
+  ]
+}];
+
+/* ============ 3. ESTADO Y GUARDADO LOCAL ============
+   Se guarda en localStorage: queda en ESTE navegador y ESTE dispositivo. */
+const blank = () => ({ step:{}, done:{}, rows:[{a:'',b:'',c:''}], q1:'', q2:'', r1:'', r2:'', r3:'', notes:{}, who:'', curso:'', info:{a:'',b:'',c:'',d:'',visual:'',lim:'',link:''}, checks:[], v:{site:'',pre:['','',''],newq:'',why:'',f:{},cd:{dato:'',per:'',fuente:''},qa:[{},{},{}],sp:[],bit:'',ref:['','','','',''],mag:{obs:'',dato:'',expl:'',foto:'',auth:false}}, w:{ap:{ali:'',diag:'',trat:''},pq:[{t:'',q:''},{t:'',q:''},{t:'',q:''}],guia:'',dur:{apl:'',exp:'',ben:'',resp:''},titulo:'',nota:'',ideas:''}, z:{sel:{m1:false,m2:false,m3:false,m4:false},adapt:{m1:'',m2:'',m3:'',m4:''},sec:{},otras:'',decis:'',nombre:'',portada:'',org:'',estetica:'',fuentes:'',auth:false,chk:[],pub:{link:'',alt:'',steps:[]},ref:['','','','','']} });
+let S = blank(), storageOK = true, saveT;
+let DB = null, USER = null, DL = null, CAN_EDIT = false, ENTREGAS = [];
+function load(){
+  try{ const raw = localStorage.getItem(CONFIG.storageKey); if(raw) S = Object.assign(blank(), JSON.parse(raw)); }
+  catch(e){ storageOK = false; }
+  if(!S.rows || !S.rows.length) S.rows = [{a:'',b:'',c:''}];
+}
+function persist(){
+  try{ localStorage.setItem(CONFIG.storageKey, JSON.stringify(S)); storageOK = true; setSaved('Guardado ✓'); }
+  catch(e){ storageOK = false; banner(); setSaved(''); }
+}
+function autosave(){ setSaved('Guardando…'); clearTimeout(saveT); saveT = setTimeout(persist, 350); }
+function setSaved(t){ const el = document.getElementById('saved'); if(el) el.textContent = t; }
+function banner(){
+  document.getElementById('banner').innerHTML = storageOK ? '' :
+   '<div class="banner">Este navegador no permite guardar tus respuestas. Podés trabajar igual, pero se perderán al cerrar la página. Usá “Descargar mis respuestas” para conservarlas.</div>';
+}
+
+/* ============ 4. UTILIDADES ============ */
+const $ = (s, r=document) => r.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const filled = v => String(v||'').trim().length > 0;
+function toast(t){ const el = $('#toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(()=>el.classList.remove('show'), 2200); }
+function missing(){
+  const m = [];
+  if(!S.rows.some(r => filled(r.a)||filled(r.b)||filled(r.c))) m.push(['actividad','Completar al menos una fila del cuadro comparativo']);
+  if(!filled(S.q1)||!filled(S.q2)) m.push(['preguntas','Escribir las dos preguntas de investigación']);
+  if(!filled(S.r1)||!filled(S.r2)||!filled(S.r3)) m.push(['reflexion','Responder las tres preguntas de “Mi punto de partida”']);
+  return m;
+}
+
+/* ============ 5. VISTAS ============ */
+let view = {home:true, m:0, s:0}, pendingDel = -1;
+const R = {};
+
+R.home = () => {
+  const m = MISSIONS[0], last = S.step[m.id] || 0, started = last > 0 || S.done[m.id];
+  return `
+  <section class="hero">
+    <div>
+      <h1>ENERGÍA NUCLEAR</h1>
+      <p class="sub">Conocer para comprender, investigar y comunicar.</p>
+      <button class="btn" data-go="start">COMENZAR LA INVESTIGACIÓN</button>
+      ${started ? `<p class="muted" style="color:#a9bddf;margin:14px 0 0">Tu trabajo anterior está guardado en este dispositivo. Retomás en: <b>${esc(m.steps[last].label)}</b>.</p>` : ''}
+    </div>
+    <svg class="atom" viewBox="0 0 300 300" aria-hidden="true">
+      <g fill="none" stroke="#5cc8ff" stroke-width="2" opacity=".7">
+        <g class="orb"><ellipse cx="150" cy="150" rx="130" ry="48"/><circle cx="280" cy="150" r="9" fill="#5cc8ff" stroke="none"/></g>
+        <g class="orb b"><g transform="rotate(60 150 150)"><ellipse cx="150" cy="150" rx="130" ry="48"/><circle cx="20" cy="150" r="9" fill="#5cc8ff" stroke="none"/></g></g>
+        <g class="orb c"><g transform="rotate(120 150 150)"><ellipse cx="150" cy="150" rx="130" ry="48"/><circle cx="280" cy="150" r="9" fill="#5cc8ff" stroke="none"/></g></g>
+      </g>
+      <circle cx="150" cy="150" r="26" fill="#ffa62b"/><circle cx="141" cy="143" r="9" fill="#ffd08a"/><circle cx="160" cy="158" r="9" fill="#ff8a00"/>
+    </svg>
+  </section>
+  <section class="welcome">
+    <h2>¡Bienvenidos, investigadores e investigadoras!</h2>
+    <p>La energía nuclear está presente en nuestra sociedad de muchas maneras. Nos permite generar electricidad y tiene aplicaciones en medicina, industria, agricultura y otros ámbitos.</p>
+    <p>Pero ¿sabemos realmente cómo funciona? ¿Qué sucede dentro de una central nuclear? ¿Qué riesgos existen? ¿Cómo podemos distinguir la información científica de las representaciones que circulan en películas y series?</p>
+    <p>A lo largo de este recorrido tendrán que investigar, resolver desafíos, analizar información y construir explicaciones científicas.</p>
+    <p><b>Su misión será conocer para comprender y comunicar lo aprendido a los demás.</b></p>
+  </section>
+  <section class="path" aria-label="Recorrido">
+    ${MISSIONS.map((mm,k)=>`<button class="node on" data-go="start" data-m="${k}"><b>${esc(mm.title)}</b><small>${S.done[mm.id] ? '<span class="ck">✓ Completada</span>' : ((S.step[mm.id]||0) > 0 ? 'En curso' : 'Disponible')}</small></button>`).join('')}
+    
+  </section>`;
+};
+
+const nav = (i, n) => `
+  <div class="nav">
+    ${i>0 ? '<button class="btn ghost" data-go="prev">← Volver</button>' : '<button class="btn ghost" data-go="home">← Inicio</button>'}
+    ${i<n-1 ? '<button class="btn" data-go="next">Siguiente →</button>' : ''}
+  </div>`;
+const saved = () => `<div class="saved" id="saved" aria-live="polite"></div>`;
+
+R.intro = (st, i, n) => `
+  <article class="card">
+    <h2>Desarmando la ficción: ¿cuánto hay de ciencia en Chernobyl?</h2>
+    <p>Antes de comenzar nuestra investigación, vamos a acercarnos a una historia que muestra uno de los accidentes nucleares más conocidos de la historia: el accidente de Chernobyl.</p>
+    <p>A través de algunos fragmentos de la miniserie podremos reconocer cómo se representa la energía nuclear, qué explicaciones aparecen y qué preguntas nos surgen.</p>
+    <p>Pero hay algo importante: una serie de ficción no es un documental científico. Por eso, nuestra tarea será mirar con atención, analizar y preguntarnos qué necesitamos investigar para distinguir las representaciones de la ficción de las explicaciones científicas.</p>
+    <div class="warn" role="note"><b>Advertencia.</b> Las escenas seleccionadas contienen representaciones de una emergencia nuclear. Se utilizarán exclusivamente como disparadores para el análisis. No deben considerarse fuentes de información científica.</div>
+  </article>${nav(i,n)}`;
+
+R.scene = (st, i, n) => {
+  const sc = SCENES[st.scene], src = CONFIG.videos[st.scene];
+  const vid = src ? `<div class="video"><video controls preload="metadata" src="${esc(src)}">Tu navegador no puede reproducir este video.</video></div>`
+    : `<div class="video"><div><div style="font-size:2rem">▶</div>El video de esta escena se incorporará próximamente.</div></div>`;
+  return `
+  <article class="card">
+    <span class="meta">Escena ${sc.n}</span><span class="meta">Chernobyl · ${esc(sc.ep)}</span>
+    <h2>${esc(sc.title)}</h2>
+    ${sc.intro.map(p=>`<p>${esc(p)}</p>`).join('')}
+    <p class="muted"><b>Fragmento:</b> ${esc(sc.frag)}</p>
+    ${vid}
+    <h3>Preguntas guía</h3>
+    <ol class="qs">${sc.qs.map(q=>`<li>${esc(q)}</li>`).join('')}</ol>
+    ${sc.aviso ? `<div class="warn" role="note">${esc(sc.aviso)}</div>` : ''}
+    <label for="note-${st.scene}">Mis notas sobre esta escena (opcional)</label>
+    <textarea id="note-${st.scene}" data-note="${st.scene}" placeholder="Anotá las ideas, dudas o frases que te llamaron la atención.">${esc(S.notes[st.scene])}</textarea>
+    ${saved()}
+  </article>${nav(i,n)}`;
+};
+
+R.table = (st, i, n) => `
+  <article class="card">
+    <h2>Actividad: Desarmando la ficción en Chernobyl</h2>
+    <ol class="qs">
+      <li>Identifiquen las explicaciones y afirmaciones que aparecen en las escenas.</li>
+      <li>Completen el cuadro comparativo.</li>
+      <li>Formulen preguntas que permitan investigar los aspectos que todavía no comprenden.</li>
+      <li>Seleccionen las dos preguntas principales de su grupo y compártanlas con la clase.</li>
+    </ol>
+    <div class="note">No hace falta decidir si algo es verdadero o falso. Todavía estamos explorando: lo importante es detectar qué queremos investigar.</div>
+    <div class="tw"><table>
+      <thead><tr><th>Lo que muestra o afirma la miniserie</th><th>¿Qué pensamos sobre esa representación?</th><th>¿Qué necesitamos investigar?</th><th><span class="sr">Acciones</span></th></tr></thead>
+      <tbody>
+        <tr class="ex"><td><b>Ejemplo:</b> durante el accidente se observa una nube de humo y se habla de materiales radiactivos.</td><td>No sabemos si el humo contiene materiales radiactivos ni cómo podrían dispersarse.</td><td>¿Qué diferencia hay entre el humo de un incendio y la contaminación radiactiva? ¿Cómo pueden dispersarse los materiales radiactivos en el ambiente?</td><td></td></tr>
+        ${S.rows.map((r,k)=>`<tr>
+          ${['a','b','c'].map(c=>`<td><textarea aria-label="Fila ${k+1}, columna ${'abc'.indexOf(c)+1}" data-row="${k}" data-col="${c}">${esc(r[c])}</textarea></td>`).join('')}
+          <td class="dl"><button class="btn ghost sm" data-del="${k}">${pendingDel===k ? '¿Seguro? Eliminar' : 'Eliminar'}</button></td></tr>`).join('')}
+      </tbody>
+    </table></div>
+    <button class="btn sm" data-add="1">+ Agregar fila</button>
+    ${saved()}
+  </article>${nav(i,n)}`;
+
+R.questions = (st, i, n) => `
+  <article class="card">
+    <h2>¿QUÉ NECESITAMOS DESCUBRIR?</h2>
+    <p>A partir de lo que vimos, seguramente surgieron muchas preguntas. Ahora es momento de elegir aquellas que nos gustaría investigar durante el proyecto.</p>
+    <p>Cada grupo deberá escribir dos preguntas principales.</p>
+    <label for="q1">Pregunta de investigación 1</label>
+    <textarea id="q1" data-k="q1">${esc(S.q1)}</textarea>
+    <label for="q2">Pregunta de investigación 2</label>
+    <textarea id="q2" data-k="q2">${esc(S.q2)}</textarea>
+    <p style="margin-top:16px"><button class="btn" data-saveq="1">GUARDAR MIS PREGUNTAS</button></p>
+    ${saved()}
+  </article>${nav(i,n)}`;
+
+R.reflection = (st, i, n) => `
+  <article class="card">
+    <h2>MI PUNTO DE PARTIDA</h2>
+    <p>Antes de continuar, respondé individualmente:</p>
+    <label for="r1">¿Qué sabía sobre la energía nuclear antes de comenzar este proyecto?</label>
+    <textarea id="r1" class="big" data-k="r1">${esc(S.r1)}</textarea>
+    <label for="r2">¿Qué idea o explicación de la serie me llamó más la atención?</label>
+    <textarea id="r2" class="big" data-k="r2">${esc(S.r2)}</textarea>
+    <label for="r3">¿Qué es lo que más me interesa descubrir?</label>
+    <textarea id="r3" class="big" data-k="r3">${esc(S.r3)}</textarea>
+    ${saved()}
+  </article>
+  <div class="nav"><button class="btn ghost" data-go="prev">← Volver</button><button class="btn" data-go="next">Terminar la misión →</button></div>`;
+
+R.closing = (st, i, n) => {
+  const m = missing();
+  if(m.length){
+    S.done.m1 = false;
+    return `<article class="card"><h2>Casi terminás la primera misión</h2>
+      <p>Todavía falta completar:</p>
+      <ul class="pend">${m.map(([id,t])=>`<li>${t} <button class="btn ghost sm" data-jump="${id}">Ir allí</button></li>`).join('')}</ul></article>
+      <div class="nav"><button class="btn ghost" data-go="prev">← Volver</button></div>`;
+  }
+  S.done.m1 = true;
+  return `<article class="card done">
+    <div class="check"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div>
+    <h2>¡PRIMERA MISIÓN COMPLETADA!</h2>
+    <p style="margin:0 auto 1em">Ya comenzaste a construir tu recorrido como investigador o investigadora. Identificaste preguntas, analizaste representaciones y reconociste que no toda la información que aparece en una producción audiovisual puede tomarse como una explicación científica.</p>
+    <p style="margin:0 auto 1em"><b>Pero esto recién empieza…</b></p>
+    <p style="margin:0 auto 1.2em">En la próxima misión comenzaremos a investigar cómo funciona realmente una central nuclear y qué procesos físicos permiten generar electricidad.</p>
+    <div class="path" style="text-align:left;margin:18px 0">
+      <div class="node on"><b>Misión 1</b><small><span class="ck">✓ Completada</span></small></div>
+      </div>
+    <button class="btn ghost" data-go="home">Volver al inicio</button>
+  </article>${R.entrega()}`;
+};
+
+/* ============ 6. NAVEGACIÓN Y RENDER ============ */
+function go(v){
+  view = v; pendingDel = -1;
+  if(!v.home && !v.teacher){ const m = MISSIONS[v.m]; S.step[m.id] = v.s; }
+  render(); persist(); window.scrollTo({top:0});
+  try{ history.replaceState(null,'', v.home ? '#inicio' : v.teacher ? '#docente' : '#'+MISSIONS[v.m].steps[v.s].id); }catch(e){}
+}
+function render(){
+  const app = $('#app'), fill = $('#fill'), pl = $('#plabel');
+  if(view.home){
+    app.innerHTML = R.home();
+    const dn = MISSIONS.filter(x=>S.done[x.id]).length, done = Math.round(dn/MISSIONS.length*100); fill.style.width = done+'%'; pl.textContent = 'Misiones completadas: ' + dn + ' de ' + MISSIONS.length;
+    $('.bar').setAttribute('aria-valuenow', done);
+  } else if(view.teacher){
+    app.innerHTML = R.teacher(); fill.style.width = '0'; pl.textContent = 'Panel docente'; loadTeacher();
+  } else {
+    const m = MISSIONS[view.m], st = m.steps[view.s], n = m.steps.length;
+    app.innerHTML = `<p class="muted" style="color:#a9bddf;margin:6px 0 0">${esc(m.title)} · ${esc(st.label)}</p><div class="steps" role="navigation" aria-label="Pasos de la misión">${m.steps.map((x,k)=>`<button class="chip${k===view.s ? ' on' : ''}" data-step="${k}">${esc(x.label)}</button>`).join('')}</div>` + R[st.render](st, view.s, n);
+    const pct = Math.round(view.s / (n-1) * 100); fill.style.width = (S.done[m.id] && view.s===n-1 ? 100 : pct)+'%';
+    pl.textContent = `Paso ${view.s+1} de ${n}`; $('.bar').setAttribute('aria-valuenow', pct);
+  }
+  app.insertAdjacentHTML('beforeend', '<footer>Tus respuestas se guardan en este navegador y en este dispositivo, y se pierden si borrás los datos del navegador. Para conservarlas o entregarlas, descargalas o enviálas a tu docente desde el cierre de la misión. <button data-dl="txt">Descargar mis respuestas</button> · <button data-reset="1">Borrar todo mi trabajo</button> <button data-teacher="1" id="tbtn" hidden>· Panel docente</button></footer>');
+  banner(); refreshShare(); renderMenu();
+}
+
+/* ============ 7. EVENTOS ============ */
+document.addEventListener('click', e => {
+  const t = e.target.closest('button'); if(!t) return;
+  const m = MISSIONS[view.m||0], n = m.steps.length;
+  if(t.id === 'home') return go({home:true});
+  if(t.dataset.nav !== undefined){
+    if(t.dataset.nav === 'home') return go({home:true});
+    const k = +t.dataset.nav, mm = MISSIONS[k];
+    return go({m:k, s:Math.min(S.step[mm.id]||0, mm.steps.length-1)});
+  }
+  if(t.dataset.step !== undefined) return go({m:view.m, s:+t.dataset.step});
+  if(t.dataset.cp){
+    const tx = prodText(t.dataset.cp);
+    if(!tx){ toast('Todavía no hay nada guardado de esta misión'); return; }
+    navigator.clipboard.writeText(tx).then(()=>toast('Texto copiado'), ()=>toast('No se pudo copiar desde este navegador')); return;
+  }
+  const g = t.dataset.go;
+  if(g === 'home') return go({home:true});
+  if(g === 'start'){ const k = +(t.dataset.m||0), mm = MISSIONS[k]; return go({m:k, s: Math.min(S.step[mm.id]||0, mm.steps.length-1)}); }
+  if(g === 'next') return go({m:view.m||0, s: view.s+1});
+  if(g === 'prev') return go({m:view.m||0, s: view.s-1});
+  if(t.dataset.jump) return go({m:view.m||0, s: m.steps.findIndex(s=>s.id===t.dataset.jump)});
+  if(t.dataset.add){ S.rows.push({a:'',b:'',c:''}); persist(); render(); const ta = $$all('textarea[data-row="'+(S.rows.length-1)+'"]')[0]; if(ta) ta.focus(); return; }
+  if(t.dataset.del !== undefined){
+    const k = +t.dataset.del;
+    if(pendingDel !== k){ pendingDel = k; render(); return; }
+    S.rows.splice(k,1); if(!S.rows.length) S.rows.push({a:'',b:'',c:''});
+    pendingDel = -1; persist(); render(); toast('Fila eliminada'); return;
+  }
+  if(t.dataset.saveq){
+    if(!filled(S.q1)||!filled(S.q2)){ toast('Escribí las dos preguntas para guardarlas'); return; }
+    persist(); toast(storageOK ? 'Preguntas guardadas' : 'No se pudo guardar en este navegador'); return;
+  }
+  if(t.dataset.copy) return copyAnswers();
+  if(t.dataset.dl) return t.dataset.dl === 'csv' ? saveFile(fname('csv'), answersCSV([S])) : saveFile(fname('txt'), answersText(S));
+  if(t.dataset.useq){
+    const c = candidates()[+t.dataset.useq], k = S.v.pre.findIndex(x=>!filled(x));
+    if(k < 0){ toast('Ya elegiste tres preguntas. Borrá una para cambiarla.'); return; }
+    S.v.pre[k] = c; persist(); render(); toast('Pregunta agregada'); return;
+  }
+  if(t.dataset.addsp){ S.v.sp.push({}); persist(); render(); return; }
+  if(t.dataset.delsp !== undefined){
+    const k = +t.dataset.delsp;
+    if(pendingDel !== 'sp'+k){ pendingDel = 'sp'+k; render(); return; }
+    S.v.sp.splice(k,1); pendingDel = -1; persist(); render(); return;
+  }
+  if(t.dataset.yt){
+    const v = CONFIG.youtube[+t.dataset.yt-1], box = $('#yt'+t.dataset.yt);
+    if(v && box){ box.innerHTML = ''; const f = document.createElement('iframe'); f.src = 'https://www.youtube-nocookie.com/embed/'+v.id; f.title = 'Video '+t.dataset.yt+' de consulta'; f.allow = 'encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.loading = 'lazy'; box.appendChild(f); }
+    return;
+  }
+  if(t.dataset.send) return sendToTeacher();
+  if(t.dataset.teacher) return go({teacher:true});
+  if(t.dataset.tdl) return saveFile('entregas-mision-1.csv', answersCSV(ENTREGAS));
+  if(t.dataset.reset){
+    if(t.dataset.arm){ S = blank(); persist(); go({home:true}); toast('Trabajo borrado'); return; }
+    t.dataset.arm = 1; t.textContent = '¿Seguro? Se borrará todo. Tocá de nuevo para confirmar'; return;
+  }
+});
+const $$all = s => Array.from(document.querySelectorAll(s));
+document.addEventListener('input', e => {
+  const t = e.target; if(t.tagName !== 'TEXTAREA' && t.tagName !== 'INPUT') return;
+  if(t.dataset.p){ setPath(S, t.dataset.p, t.value); if(t.dataset.p === 'v.bit') updWC(); if(t.dataset.p === 'w.nota') updWN(); }
+  else if(t.dataset.info) S.info[t.dataset.info] = t.value;
+  else if(t.dataset.k) S[t.dataset.k] = t.value;
+  else if(t.dataset.note) S.notes[t.dataset.note] = t.value;
+  else if(t.dataset.row !== undefined) S.rows[+t.dataset.row][t.dataset.col] = t.value;
+  autosave();
+});
+/* ---- Misión 2: infografía explicativa ---- */
+const APT = {a:'A. Del uranio al combustible nuclear', b:'B. ¿Qué sucede dentro del reactor?', c:'C. De la energía nuclear a la electricidad', d:'D. Límites del modelo'};
+const CHECKS = [
+  'Explicamos el recorrido del uranio y las etapas del ciclo del combustible nuclear en Argentina.',
+  'Representamos la fisión del U-235.',
+  'Explicamos la liberación de energía y neutrones.',
+  'Diferenciamos la función del moderador y las barras de control.',
+  'Explicamos cómo se genera electricidad.',
+  'Incluimos el apartado “Límites del modelo”.',
+  'Utilizamos información de los videos de la CNEA.',
+  'Revisamos que la información científica sea clara y correcta.'
+];
+const LIM_QS = ['¿Podemos observar directamente un núcleo atómico?','¿Un dibujo representa exactamente lo que sucede durante la fisión?','¿Qué aspectos del fenómeno estamos simplificando?','¿Qué información no puede mostrarse completamente mediante una imagen?','¿Por qué los modelos científicos son útiles, aunque no reproduzcan exactamente la realidad?'];
+const ul = a => '<ul class="dots">'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';
+
+R.infoIntro = (st, i, n) => `
+  <article class="card">
+    <h2>Del átomo a la red eléctrica: infografía explicativa</h2>
+    <p><b>¡Llegó el momento de conectar todas las piezas!</b></p>
+    <p>Durante esta misión investigaron qué es el uranio, cómo se obtiene y procesa el combustible nuclear, qué sucede dentro de un reactor y cómo la energía liberada puede transformarse en electricidad.</p>
+    <p>Ahora deberán integrar todo lo aprendido y comunicarlo a través de una infografía científica.</p>
+    <p>El desafío consiste en explicar un proceso que ocurre desde una escala muy pequeña, la del núcleo atómico, hasta una escala mucho mayor: la generación de electricidad que llega a nuestros hogares.</p>
+    <p><b>¡Manos a la obra, investigadores e investigadoras!</b></p>
+  </article>
+  <article class="card">
+    <h2>Consigna de trabajo</h2>
+    <ol class="qs">
+      <li>Formen grupos de 3 integrantes. Utilicen los videos de la CNEA trabajados durante esta misión para rastrear el recorrido del uranio desde su extracción y procesamiento hasta su utilización en la generación de electricidad.</li>
+      <li>Diseñen una infografía científica utilizando Canva o Genially que permita responder las siguientes preguntas:
+        ${ul(['¿Qué ocurre a nivel atómico durante la fisión de un núcleo de uranio-235 (U-235)?','¿Qué función cumplen el moderador y las barras de control dentro de un reactor nuclear?','¿Cuáles son las principales etapas del ciclo del combustible nuclear en Argentina?','¿Cómo se transforma la energía liberada durante la fisión en energía eléctrica?'])}</li>
+      <li>Incluyan un apartado especial denominado “Límites del modelo”, en el que expliquen qué aspectos del fenómeno de la fisión nuclear no pueden representarse completamente mediante un dibujo o esquema.</li>
+    </ol>
+    <div class="note"><b>Una producción para el proyecto.</b> La infografía queda registrada como producción parcial de tu grupo y se podrá recuperar para la revista digital de divulgación científica. No es la revista final ni la reemplaza.</div>
+  </article>${nav(i,n)}`;
+
+R.infoGuide = (st, i, n) => `
+  <article class="card">
+    <h2>Videos de consulta</h2>
+    <p>Consultalos las veces que necesites. Si el reproductor no se abre acá, usá el enlace para verlos en YouTube.</p>
+    <div class="vgrid">${CONFIG.youtube.map((v,k)=>`
+      <div class="vcard"><b>Video ${k+1}</b>
+        <div class="video" id="yt${k+1}"><span>▶</span></div>
+        <button class="btn sm" data-yt="${k+1}">Ver acá</button><a class="btn ghost sm" href="${v.url}" target="_blank" rel="noopener noreferrer">Abrir en YouTube</a>
+      </div>`).join('')}</div>
+  </article>
+  <article class="card">
+    <h2>Orientaciones para construir la infografía</h2>
+    <p>Antes de empezar el diseño, organicen la información. La infografía tiene que incluir cuatro apartados.</p>
+    <div class="apt"><h3>${APT.a}</h3>${ul(['¿De dónde se obtiene el uranio?','¿Qué procesos atraviesa antes de convertirse en combustible?','¿Qué sucede con el combustible cuando deja de utilizarse en el reactor?'])}</div>
+    <div class="apt"><h3>${APT.b}</h3>${ul(['Representación de la fisión de un núcleo de U-235.','Liberación de energía y neutrones.','Posibilidad de que los neutrones provoquen nuevas fisiones y den lugar a una reacción en cadena.','Función del moderador.','Función de las barras de control.'])}</div>
+    <div class="apt"><h3>${APT.c}</h3>${ul(['¿Cómo se aprovecha el calor generado durante la fisión?','¿Cómo intervienen el vapor, la turbina y el generador?','¿Qué transformaciones de energía se producen hasta obtener electricidad?'])}</div>
+    <div class="apt"><h3>${APT.d}</h3><p>Reflexionen sobre la representación que construyeron:</p>${ul(LIM_QS)}<p class="muted">No hay una única respuesta correcta: se trata de pensar qué alcances y qué limitaciones tienen los modelos científicos.</p></div>
+    <h3>Para revisar con cuidado</h3>
+    ${ul(['El uranio no es energía en sí mismo: ¿en qué momento y en qué núcleos se libera la energía?','¿La fisión es solo partir una esfera en dos? ¿Qué se produce y qué se libera?','¿Cumplen la misma función el moderador, las barras de control y el refrigerante?','No todas las centrales nucleares tienen el mismo diseño: apóyense en lo que muestran los videos.','El ciclo del combustible puede variar según el país y el tipo de reactor: centren el trabajo en Argentina.','Cuando expliquen cómo se genera electricidad, cuiden cada transformación de energía: los detalles dependen del diseño de la central.'])}
+  </article>${nav(i,n)}`;
+
+R.infoPlan = (st, i, n) => {
+  const ok = CHECKS.filter((_,k)=>S.checks[k]).length;
+  return `
+  <article class="card">
+    <h2>Planificá tu infografía</h2>
+    <p>Antes de pasar a Canva o Genially, organicen las ideas de su grupo. Todo se guarda automáticamente en este dispositivo.</p>
+    ${['a','b','c','d'].map(k=>`<label for="i-${k}">${APT[k]}: ideas principales</label><textarea id="i-${k}" data-info="${k}">${esc(S.info[k])}</textarea>`).join('')}
+    <label for="i-visual">Imágenes, esquemas, flechas o símbolos que vamos a utilizar</label>
+    <textarea id="i-visual" data-info="visual">${esc(S.info.visual)}</textarea>
+    <label for="i-lim">Reflexión sobre los límites del modelo</label>
+    <p class="muted" style="margin:0 0 6px">Pueden partir de estas preguntas: ${LIM_QS.join(' ')}</p>
+    <textarea id="i-lim" class="big" data-info="lim">${esc(S.info.lim)}</textarea>
+    <label for="i-link">Enlace a nuestra infografía en Canva o Genially (cuando esté lista)</label>
+    <input class="tx" type="url" id="i-link" data-info="link" placeholder="https://" value="${esc(S.info.link)}">
+    <h3>Lista de verificación</h3>
+    <p class="muted">Revisen su infografía terminada: <b id="chkcount">${ok} de ${CHECKS.length}</b> puntos marcados.</p>
+    ${CHECKS.map((t,k)=>`<label class="chk"><input type="checkbox" data-chk="${k}" ${S.checks[k] ? 'checked' : ''}><span>${t}</span></label>`).join('')}
+    ${saved()}
+  </article>
+  <div class="nav"><button class="btn ghost" data-go="prev">← Volver</button><button class="btn" data-go="next">Terminar el desafío →</button></div>`;
+};
+
+R.infoClose = (st, i, n) => {
+  const m = [];
+  if(!['a','b','c','d'].every(k=>filled(S.info[k]))) m.push('Escribir las ideas principales de los cuatro apartados');
+  if(!filled(S.info.lim)) m.push('Escribir la reflexión sobre los límites del modelo');
+  if(!CHECKS.every((_,k)=>S.checks[k])) m.push('Revisar la infografía con la lista de verificación y marcar todos los puntos');
+  if(m.length){
+    S.done.m2 = false;
+    return `<article class="card"><h2>Casi terminan el desafío</h2><p>Todavía falta:</p>
+      <ul class="pend">${m.map(t=>`<li>${t}</li>`).join('')}</ul>
+      <p><button class="btn ghost" data-jump="m2-plan">Ir al planificador</button></p></article>
+      <div class="nav"><button class="btn ghost" data-go="prev">← Volver</button></div>`;
+  }
+  S.done.m2 = true;
+  return `<article class="card done">
+    <div class="check"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div>
+    <h2>¡Desafío integrador completado!</h2>
+    <p style="margin:0 auto 1em">Lograron conectar procesos que ocurren a escalas muy diferentes: desde los cambios que se producen en el núcleo de un átomo hasta la generación de electricidad.</p>
+    <p style="margin:0 auto 1em">Pero hay algo más importante: aprendieron que la ciencia utiliza modelos para explicar fenómenos que no siempre podemos observar directamente, y que todo modelo tiene alcances y limitaciones.</p>
+    <p style="margin:0 auto 1.2em"><b>Guarden sus producciones:</b> esta infografía será uno de los materiales que podrán recuperar para construir la revista digital de divulgación científica al final del proyecto.</p>
+    <div class="path" style="text-align:left;margin:18px 0">
+      <div class="node on"><b>Misión 2</b><small><span class="ck">✓ Completada</span></small></div>
+      </div>
+    <button class="btn ghost" data-jump="m2-plan">Volver al planificador</button><button class="btn ghost" data-go="home">Volver al inicio</button>
+  </article>${R.entrega()}`;
+};
+document.addEventListener('change', e => {
+  const t = e.target; if(!t.dataset || t.dataset.chk === undefined) return;
+  S.checks[+t.dataset.chk] = t.checked; autosave();
+  const c = $('#chkcount'); if(c) c.textContent = CHECKS.filter((_,k)=>S.checks[k]).length + ' de ' + CHECKS.length;
+});
+
+/* ---- Misión 3: visita a la central ---- */
+function setPath(o, p, val){
+  const k = p.split('.'); let c = o;
+  for(let i = 0; i < k.length-1; i++){ if(c[k[i]] == null) c[k[i]] = /^\d+$/.test(k[i+1]) ? [] : {}; c = c[k[i]]; }
+  c[k[k.length-1]] = val;
+}
+const FA = ['¿Qué tipo de reactor utiliza la central visitada?','¿Qué combustible utiliza?','¿Qué sustancia cumple la función de refrigerante?','¿Qué función cumple el moderador?','¿Cómo se aprovecha el calor generado en el reactor para producir vapor?'];
+const FB = ['¿Qué barreras físicas de contención se mencionaron?','¿Pudimos observar alguna de ellas durante el recorrido?','¿Qué función cumplen?','¿Qué sistemas o procedimientos permiten supervisar el funcionamiento de la central?','¿Qué medidas deben respetar las personas que ingresan a la instalación?'];
+const FC = ['¿Qué función cumple Atucha dentro del sistema eléctrico argentino?','¿Qué información nos brindaron sobre su aporte a la generación eléctrica nacional?','¿Cómo se expresa ese aporte: en potencia instalada, energía generada o porcentaje de participación?','¿Qué relación tiene la generación de la central con la demanda de electricidad del país?'];
+const REFQ = ['¿Qué conceptos de la Misión 2 pudimos reconocer durante la visita?','¿Qué comprendimos mejor después de conocer una central real?','¿Qué diferencias encontramos entre los esquemas que elaboramos y las instalaciones reales?','¿Qué información nueva incorporamos?','¿Qué preguntas todavía no pudimos responder?'];
+const ORIG = ['', 'Lo observamos nosotros', 'Nos lo explicó un especialista', 'Lo investigamos después en fuentes institucionales', 'Todavía no tenemos el dato'];
+const MOM = ['Antes de salir','Durante la visita','Al regresar'];
+const moment = k => `<p>${MOM.map((t,i)=>`<span class="meta${i===k?' on':''}">${t}</span>`).join('')}</p>`;
+const candidates = () => [...new Set([S.q1, S.q2].concat(S.rows.map(r=>r.c)).map(x=>String(x||'').trim()).filter(Boolean))];
+const wcText = () => { const w = (String(S.v.bit||'').trim().match(/\S+/g)||[]).length; return w + ' palabras. Límite: una carilla (orientativo: entre 400 y 500 palabras, no es un conteo rígido).' + (w > 550 ? ' Parece que superaste una carilla: probá sintetizar las ideas.' : ''); };
+function updWC(){ const e = $('#wc'); if(e) e.textContent = wcText(); }
+const ta = (p, val, cls) => `<textarea ${cls ? 'class="'+cls+'" ' : ''}data-p="${p}" aria-label="${p}">${esc(val)}</textarea>`;
+const fld = (key, q) => { const x = (S.v.f||{})[key] || {}; return `<div class="fld">
+  <label for="f-${key}" style="margin-top:0">${q}</label>
+  <textarea id="f-${key}" data-p="v.f.${key}.t">${esc(x.t)}</textarea>
+  <label for="o-${key}" style="font-weight:400;margin:8px 0 4px">¿De dónde viene esta información?</label>
+  <select class="tx" id="o-${key}" data-p="v.f.${key}.o">${ORIG.map((t,i)=>`<option value="${i||''}"${String(x.o||'') === String(i||'') ? ' selected' : ''}>${i ? t : 'Elegí una opción'}</option>`).join('')}</select></div>`; };
+
+R.visAntes = (st, i, n) => `
+  <article class="card">
+    ${moment(0)}
+    <h2>Guía de observación in situ: investigamos la Central Nuclear Atucha</h2>
+    <h3>Antes de salir: preparamos nuestras preguntas</h3>
+    <p><b>¡Estamos por conocer una central nuclear de verdad!</b></p>
+    <p>Antes de salir, necesitamos preparar nuestra investigación. Durante las misiones anteriores aprendimos cómo se produce la fisión nuclear, cómo funciona un reactor y cómo se genera electricidad. Ahora tenemos la oportunidad de conocer cómo esos procesos se llevan adelante en una instalación real.</p>
+    <p>Recuperen las preguntas que fueron surgiendo durante las misiones anteriores y revisen el muro digital de investigación.</p>
+    <p>Entre todas las preguntas registradas, seleccionen tres que les gustaría realizar a los técnicos o especialistas que nos acompañen durante la visita. Den prioridad a las relacionadas con la seguridad de la central y con los procesos que permiten aprovechar el calor del reactor para generar vapor y electricidad.</p>
+    <div class="note"><b>Sobre el muro digital.</b> Este sitio no está conectado con el muro digital de la clase, así que no puede traer esas preguntas solo. Copiándolas o escribiéndolas acá las podés usar igual. Abajo aparecen las preguntas que escribiste en la Misión 1 en este dispositivo.</div>
+    <label for="site">Instalación que visitaremos</label>
+    <input class="tx" type="text" id="site" data-p="v.site" placeholder="Se completa cuando la visita esté confirmada" value="${esc(S.v.site)}">
+    <h3>Preguntas de la Misión 1</h3>
+    ${candidates().length ? candidates().map((c,k)=>`<div class="cand"><span>${esc(c)}</span><button class="btn ghost sm" data-useq="${k}">Usar</button></div>`).join('') : '<p class="muted">No hay preguntas guardadas en este dispositivo. Podés escribirlas abajo.</p>'}
+    <h3>Nuestras tres preguntas para la visita</h3>
+    ${[0,1,2].map(k=>`<label for="pre${k}">Pregunta ${k+1}</label><textarea id="pre${k}" data-p="v.pre.${k}">${esc(S.v.pre[k])}</textarea>`).join('')}
+    <label for="newq">Preguntas nuevas que se nos ocurrieron (opcional)</label>
+    <textarea id="newq" data-p="v.newq">${esc(S.v.newq)}</textarea>
+    <label for="why">¿Por qué consideramos importante investigar estos temas?</label>
+    <textarea id="why" data-p="v.why">${esc(S.v.why)}</textarea>
+    ${saved()}
+  </article>${nav(i,n)}`;
+
+R.visLibreta = (st, i, n) => `
+  <article class="card">
+    ${moment(1)}
+    <h2>Durante la visita: nuestra libreta de campo</h2>
+    <p>Durante el recorrido, observen con atención, escuchen las explicaciones de los especialistas y registren la información que consideren importante.</p>
+    <p>No se trata de anotar todo lo que vean, sino de buscar evidencias que nos permitan comprender cómo funciona la central y relacionar lo observado con lo que estudiamos en clase.</p>
+    <div class="note"><b>Para cada dato, indicá de dónde viene:</b> lo observamos, nos lo explicó un especialista o lo investigamos después. No completen nada de memoria. Respeten las normas de seguridad, confidencialidad y fotografía de la institución.</div>
+    <p class="muted">Instalación visitada: <b>${esc(S.v.site) || 'aún sin confirmar'}</b></p>
+  </article>
+  <article class="card">
+    <h2>A. El reactor y sus sistemas</h2>
+    <p>Registren la información que puedan obtener sobre:</p>
+    <div class="warn"><b>Ojo:</b> el refrigerante y el moderador cumplen funciones diferentes, aunque en algunos diseños una misma sustancia puede cumplir ambas. Tampoco son lo mismo que el sistema que produce el vapor. Anoten lo que les expliquen o investiguen después en fuentes institucionales.</div>
+    ${FA.map((q,k)=>fld('a'+(k+1), q)).join('')}
+  </article>
+  <article class="card">
+    <h2>B. Seguridad y contención</h2>
+    <p>Las centrales nucleares cuentan con diferentes sistemas y barreras de seguridad diseñados para mantener bajo control los materiales radiactivos y proteger a las personas y al ambiente.</p>
+    <p>Durante la visita, prestaremos atención a las explicaciones sobre cómo se organiza la seguridad de la instalación.</p>
+    <div class="note">Distingan lo que <b>vieron</b> de lo que les <b>explicaron</b>: puede que no se pueda ver todos los sistemas o sectores. Anoten solo lo que les informen.</div>
+    ${FB.map((q,k)=>fld('b'+(k+1), q)).join('')}
+  </article>
+  <article class="card">
+    <h2>C. Atucha y la generación de electricidad en Argentina</h2>
+    ${FC.map((q,k)=>fld('c'+(k+1), q)).join('')}
+    <div class="fld"><b>Datos que nos brindaron durante la visita</b>
+      <div class="warn">Si anotan un porcentaje o una cifra, indiquen a qué año o período corresponde y cuál es la fuente. Los datos cambian con el tiempo.</div>
+      <label for="cd-d">Dato</label><textarea id="cd-d" data-p="v.cd.dato">${esc(S.v.cd.dato)}</textarea>
+      <label for="cd-p">Año o período al que corresponde</label><input class="tx" type="text" id="cd-p" data-p="v.cd.per" value="${esc(S.v.cd.per)}">
+      <label for="cd-f">Fuente</label><input class="tx" type="text" id="cd-f" data-p="v.cd.fuente" value="${esc(S.v.cd.fuente)}"></div>
+    ${saved()}
+  </article>${nav(i,n)}`;
+
+R.visQA = (st, i, n) => `
+  <article class="card">
+    ${moment(1)}
+    <h2>Registro de nuestras preguntas y respuestas</h2>
+    <p>Acá aparecen las tres preguntas que eligieron antes de la visita. Para cada una, registren qué respuesta recibieron y qué aprendieron.</p>
+    ${[0,1,2].map(k=>`<div class="fld"><p style="margin-top:0"><b>Pregunta que realizamos:</b> ${filled(S.v.pre[k]) ? esc(S.v.pre[k]) : '<i>todavía no elegiste esta pregunta (volvé a “Antes de salir”).</i>'}</p>
+      <label for="qa${k}a">Respuesta que recibimos</label><textarea id="qa${k}a" data-p="v.qa.${k}.a">${esc((S.v.qa[k]||{}).a)}</textarea>
+      <label for="qa${k}l">¿Qué aprendimos a partir de esa respuesta?</label><textarea id="qa${k}l" data-p="v.qa.${k}.l">${esc((S.v.qa[k]||{}).l)}</textarea>
+      <label for="qa${k}n">¿Qué otra pregunta nos surgió?</label><textarea id="qa${k}n" data-p="v.qa.${k}.n">${esc((S.v.qa[k]||{}).n)}</textarea></div>`).join('')}
+    <h3>Preguntas que aparecieron durante el recorrido</h3>
+    ${S.v.sp.map((r,k)=>`<div class="fld">
+      <label for="sp${k}q" style="margin-top:0">Pregunta</label><textarea id="sp${k}q" data-p="v.sp.${k}.q">${esc(r.q)}</textarea>
+      <label for="sp${k}a">Respuesta que recibimos</label><textarea id="sp${k}a" data-p="v.sp.${k}.a">${esc(r.a)}</textarea>
+      <label for="sp${k}l">¿Qué aprendimos?</label><textarea id="sp${k}l" data-p="v.sp.${k}.l">${esc(r.l)}</textarea>
+      <label for="sp${k}n">¿Qué otra pregunta nos surgió?</label><textarea id="sp${k}n" data-p="v.sp.${k}.n">${esc(r.n)}</textarea>
+      <button class="btn ghost sm" data-delsp="${k}">${pendingDel === 'sp'+k ? '¿Seguro? Eliminar' : 'Eliminar'}</button></div>`).join('')}
+    <button class="btn sm" data-addsp="1">+ Agregar una pregunta</button>
+    ${saved()}
+  </article>${nav(i,n)}`;
+
+R.visBitacora = (st, i, n) => `
+  <article class="card">
+    ${moment(2)}
+    <h2>Actividad: Bitácora de investigación — Lo que descubrimos en Atucha</h2>
+    <p>Después de recorrer la central, llegó el momento de organizar nuestras observaciones y construir una explicación propia.</p>
+    <p>Redacten una entrada de bitácora de hasta una carilla en la que relacionen lo que observaron y aprendieron durante la visita con los conceptos científicos trabajados en la Misión 2.</p>
+    <p>La bitácora deberá incluir:</p>
+    <ol class="qs">
+      <li><b>La central que conocimos:</b> indiquen qué instalación visitaron y describan brevemente su función.</li>
+      <li><b>Un descubrimiento:</b> seleccionen un aspecto del funcionamiento de la central que les haya llamado especialmente la atención.</li>
+      <li><b>La conexión con la ciencia:</b> expliquen cómo se relaciona lo aprendido durante la visita con la fisión nuclear, la transferencia de energía térmica y la generación de electricidad.</li>
+      <li><b>Seguridad:</b> recuperen algún aspecto de los sistemas de seguridad o de las barreras de contención que hayan conocido.</li>
+      <li><b>Una nueva pregunta:</b> indiquen qué aspecto les gustaría seguir investigando.</li>
+    </ol>
+    <div class="note">La escritura es personal y reflexiva. No se busca que copien las explicaciones de los guías, sino que las relacionen con lo que construyeron durante el proyecto.</div>
+    <label for="bit">Mi bitácora</label>
+    <textarea id="bit" class="big" style="min-height:340px" data-p="v.bit">${esc(S.v.bit)}</textarea>
+    <p class="muted" id="wc" aria-live="polite">${wcText()}</p>
+    ${saved()}
+  </article>${nav(i,n)}`;
+
+R.visReflexion = (st, i, n) => `
+  <article class="card">
+    ${moment(2)}
+    <h2>Relacionamos la visita con nuestros aprendizajes</h2>
+    ${REFQ.map((q,k)=>`<label for="ref${k}">${q}</label><textarea id="ref${k}" data-p="v.ref.${k}">${esc(S.v.ref[k])}</textarea>`).join('')}
+  </article>
+  <article class="card">
+    <h2>Material para nuestra revista</h2>
+    <p>La bitácora es un insumo para la revista digital de divulgación científica que vamos a construir al final del proyecto. Todavía no hace falta escribir una nota definitiva: ahora reúnan y seleccionan información que van a poder recuperar más adelante.</p>
+    <label for="m-obs">Una observación interesante que valga la pena comunicar</label><textarea id="m-obs" data-p="v.mag.obs">${esc(S.v.mag.obs)}</textarea>
+    <label for="m-dato">Un dato científico que aprendimos</label><textarea id="m-dato" data-p="v.mag.dato">${esc(S.v.mag.dato)}</textarea>
+    <label for="m-expl">Una explicación que consideramos importante para la comunidad</label><textarea id="m-expl" data-p="v.mag.expl">${esc(S.v.mag.expl)}</textarea>
+    <label for="m-foto">Fotografía o esquema (solo si cuentan con autorización para utilizarlo)</label>
+    <p class="muted" style="margin:0 0 6px">Acá solo describí qué es y quién autorizó su uso. El archivo no se guarda en este sitio.</p>
+    <textarea id="m-foto" data-p="v.mag.foto">${esc(S.v.mag.foto)}</textarea>
+    <label class="chk"><input type="checkbox" data-pc="v.mag.auth" ${S.v.mag.auth ? 'checked' : ''}><span>Contamos con autorización para utilizarlo.</span></label>
+    ${saved()}
+  </article>
+  <div class="nav"><button class="btn ghost" data-go="prev">← Volver</button><button class="btn" data-go="next">Terminar la investigación →</button></div>`;
+
+R.visCierre = (st, i, n) => {
+  const m = [];
+  if(S.v.pre.filter(filled).length < 3) m.push(['m3-antes','Elegir las tres preguntas para la visita']);
+  if(!filled(S.v.bit)) m.push(['m3-bitacora','Escribir la bitácora']);
+  if(!S.v.ref.every(filled)) m.push(['m3-reflexion','Responder las cinco preguntas de “Relacionamos la visita con nuestros aprendizajes”']);
+  if(m.length){
+    S.done.m3 = false;
+    return `<article class="card"><h2>Casi terminan la investigación</h2><p>Todavía falta:</p>
+      <ul class="pend">${m.map(([id,t])=>`<li>${t} <button class="btn ghost sm" data-jump="${id}">Ir allí</button></li>`).join('')}</ul></article>
+      <div class="nav"><button class="btn ghost" data-go="prev">← Volver</button></div>`;
+  }
+  S.done.m3 = true;
+  return `<article class="card done">
+    <div class="check"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div>
+    <h2>¡Investigación en territorio completada!</h2>
+    <p style="margin:0 auto 1em">Hoy pudieron acercarse a una central nuclear real, conocer parte de su funcionamiento y dialogar con personas que trabajan en ella.</p>
+    <p style="margin:0 auto 1em">Lo que antes estudiaban mediante videos, explicaciones y modelos ahora pudieron relacionarlo con una instalación concreta.</p>
+    <p style="margin:0 auto 1em">La ciencia también se construye así: observando, preguntando, registrando información y revisando nuestras explicaciones.</p>
+    <p style="margin:0 auto 1.2em"><b>Guarden sus bitácoras y registros.</b> Todavía nos quedan nuevas preguntas por investigar y otras aplicaciones de la tecnología nuclear por descubrir.</p>
+    <div class="path" style="text-align:left;margin:18px 0">
+      <div class="node on"><b>Misión 3</b><small><span class="ck">✓ Completada</span></small></div>
+      </div>
+    <button class="btn ghost" data-go="home">Volver al inicio</button>
+  </article>${R.entrega()}`;
+};
+document.addEventListener('change', e => {
+  const t = e.target; if(!t.dataset) return;
+  if(t.dataset.p && t.tagName === 'SELECT'){ setPath(S, t.dataset.p, t.value); autosave(); }
+  if(t.dataset.pc){ setPath(S, t.dataset.pc, t.checked); autosave(); }
+});
+const magText = v => { const m = (v && v.mag) || {}; return [m.obs, m.dato, m.expl, m.foto].filter(filled).join(' | '); };
+function m3Text(d, L){
+  const v = d.v;
+  if(JSON.stringify(v) === JSON.stringify(blank().v)) return;
+  const f = k => ((v.f||{})[k]) || {}, o = k => ORIG[+f(k).o] ? ' ['+ORIG[+f(k).o]+']' : '';
+  L.push('','MISIÓN 3: GUÍA DE OBSERVACIÓN IN SITU','Instalación visitada: '+(v.site||'(sin confirmar)'),'','Preguntas elegidas para la visita:');
+  (v.pre||[]).forEach((q,i)=>L.push((i+1)+'. '+q));
+  L.push('Preguntas nuevas: '+(v.newq||''),'Por qué las consideramos importantes: '+(v.why||''),'','LIBRETA DE CAMPO');
+  [['A. El reactor y sus sistemas','a',FA],['B. Seguridad y contención','b',FB],['C. Atucha y la generación de electricidad','c',FC]].forEach(([t,p,arr])=>{ L.push(t); arr.forEach((q,i)=>L.push('- '+q+o(p+(i+1))+': '+(f(p+(i+1)).t||''))); });
+  const cd = v.cd || {};
+  L.push('Datos brindados: '+(cd.dato||'')+' | Período: '+(cd.per||'')+' | Fuente: '+(cd.fuente||''),'','PREGUNTAS Y RESPUESTAS');
+  (v.pre||[]).forEach((q,i)=>{ const r = (v.qa||[])[i] || {}; L.push('Pregunta: '+q,'Respuesta: '+(r.a||''),'Aprendimos: '+(r.l||''),'Nueva pregunta: '+(r.n||'')); });
+  (v.sp||[]).forEach(r=>L.push('Pregunta durante el recorrido: '+(r.q||''),'Respuesta: '+(r.a||''),'Aprendimos: '+(r.l||''),'Nueva pregunta: '+(r.n||'')));
+  L.push('','BITÁCORA DE INVESTIGACIÓN',v.bit||'','','RELACIONAMOS LA VISITA CON NUESTROS APRENDIZAJES');
+  REFQ.forEach((q,i)=>L.push(q+' '+((v.ref||[])[i]||'')));
+  const m = v.mag || {};
+  L.push('','MATERIAL PARA NUESTRA REVISTA','Observación: '+(m.obs||''),'Dato científico: '+(m.dato||''),'Explicación para la comunidad: '+(m.expl||''),'Fotografía o esquema: '+(m.foto||'')+(m.auth ? ' (con autorización de uso)' : ''));
+}
+
+/* ---- Misión 4: la tecnología nuclear en la vida cotidiana ---- */
+/* Lecturas de la CNEA. Si cambian los enlaces, se actualizan acá. */
+const LECTURAS = [
+  { t: 'Usos de la energía nuclear', url: 'https://www.argentina.gob.ar/node/54136' },
+  { t: 'Tecnología nuclear para la salud', url: 'https://www.argentina.gob.ar/cnea/tecnologia-nuclear-para-la-salud' }
+];
+const TEMAS = ['¿Cómo se utiliza la tecnología nuclear en los alimentos?','¿Cómo se emplean los radioisótopos para realizar estudios médicos?','¿Cómo se utilizan las radiaciones en tratamientos contra el cáncer?','¿Qué cuidados y medidas de seguridad se tienen en cuenta?','¿Qué otras aplicaciones de la tecnología nuclear existen en Argentina?'];
+const MOM4 = ['Antes de la entrevista','Durante la entrevista','Después de la entrevista'];
+const moment4 = k => `<p>${MOM4.map((t,i)=>`<span class="meta${i===k?' on':''}">${t}</span>`).join('')}</p>`;
+const wnText = () => { const w = (String(S.w.nota||'').trim().match(/\S+/g)||[]).length; return w + ' palabras. Objetivo: alrededor de 500 (es una referencia, no un límite rígido).'; };
+function updWN(){ const e = $('#wn'); if(e) e.textContent = wnText(); }
+
+R.apAntes = (st, i, n) => `
+  <article class="card">
+    ${moment4(0)}
+    <h2>Misión 4: La tecnología nuclear en nuestra vida cotidiana</h2>
+    <p style="font:600 1.1rem var(--h);color:#12408a">De los alimentos a la medicina: investigamos sus aplicaciones</p>
+    <h3>Descubrimos sus aplicaciones</h3>
+    <p>La tecnología nuclear no se utiliza solamente para generar electricidad. También tiene aplicaciones en la industria alimentaria y en la medicina. Antes de la entrevista con el especialista, vamos a conocer algunas.</p>
+    <h3>Dos lecturas de la CNEA</h3>
+    <div class="vgrid">${LECTURAS.map(l=>`<div class="vcard"><b>${esc(l.t)}</b><p class="muted" style="margin:6px 0 10px">Se abre en una pestaña nueva.</p><a class="btn sm" href="${l.url}" target="_blank" rel="noopener noreferrer">Abrir lectura</a></div>`).join('')}</div>
+    <h3>Identificamos ejemplos</h3>
+    <p>A partir de las lecturas, busquen ejemplos de aplicaciones y explíquenlos con sus palabras: qué se hace y para qué se usa.</p>
+    <div class="warn"><b>Ojo:</b> la irradiación de alimentos, los estudios de diagnóstico y los tratamientos médicos <b>no son el mismo procedimiento</b>. Cuando los describan, aclaren siempre cuál están explicando y no los mezclen.</div>
+    <label for="ap-ali">Alimentación: irradiación de alimentos para reducir microorganismos y prolongar su conservación</label>
+    <textarea id="ap-ali" data-p="w.ap.ali">${esc(S.w.ap.ali)}</textarea>
+    <label for="ap-diag">Salud: radioisótopos para realizar estudios médicos</label>
+    <textarea id="ap-diag" data-p="w.ap.diag">${esc(S.w.ap.diag)}</textarea>
+    <label for="ap-trat">Salud: radiaciones para tratar determinadas enfermedades, como algunos tipos de cáncer</label>
+    <textarea id="ap-trat" data-p="w.ap.trat">${esc(S.w.ap.trat)}</textarea>
+    ${saved()}
+  </article>${nav(i,n)}`;
+
+R.apPreguntas = (st, i, n) => `
+  <article class="card">
+    ${moment4(0)}
+    <h2>Preparamos preguntas para el especialista</h2>
+    <p>Organizados en grupos, elaboren dos o tres preguntas para la entrevista. Pueden partir de estos temas:</p>
+    ${ul(TEMAS)}
+    ${[0,1,2].map(k=>{ const p = S.w.pq[k] || {}; return `<div class="fld">
+      <label for="pq${k}" style="margin-top:0">Pregunta ${k+1}${k===2 ? ' (opcional)' : ''}</label>
+      <textarea id="pq${k}" data-p="w.pq.${k}.q">${esc(p.q)}</textarea>
+      <label for="pt${k}" style="font-weight:400;margin:8px 0 4px">Tema</label>
+      <select class="tx" id="pt${k}" data-p="w.pq.${k}.t"><option value="">Elegí un tema</option>${TEMAS.map((t,j)=>`<option value="${j+1}"${String(p.t||'') === String(j+1) ? ' selected' : ''}>${t}</option>`).join('')}<option value="6"${String(p.t||'') === '6' ? ' selected' : ''}>Otro tema</option></select></div>`; }).join('')}
+    <h3>Guía de entrevista de la clase</h3>
+    <p>Después de compartir las preguntas de todos los grupos, la clase selecciona las más interesantes para armar una guía común. Anótenlas acá para tenerlas a mano durante la entrevista.</p>
+    <div class="note">Este sitio no comparte las preguntas entre grupos ni entre dispositivos: las de otros grupos se copian a mano.</div>
+    <textarea class="big" aria-label="Guía de entrevista de la clase" data-p="w.guia">${esc(S.w.guia)}</textarea>
+    ${saved()}
+  </article>${nav(i,n)}`;
+
+R.apDurante = (st, i, n) => `
+  <article class="card">
+    ${moment4(1)}
+    <h2>Escuchamos y registramos</h2>
+    <p>Durante la entrevista, anotá con tus palabras:</p>
+    <label for="d-apl">Una aplicación de la tecnología nuclear que no conocía</label><textarea id="d-apl" data-p="w.dur.apl">${esc(S.w.dur.apl)}</textarea>
+    <label for="d-exp">Una explicación científica que me resultó interesante</label><textarea id="d-exp" data-p="w.dur.exp">${esc(S.w.dur.exp)}</textarea>
+    <label for="d-ben">Un beneficio para la sociedad</label><textarea id="d-ben" data-p="w.dur.ben">${esc(S.w.dur.ben)}</textarea>
+    <label for="d-resp">Una respuesta que me llamó la atención</label><textarea id="d-resp" data-p="w.dur.resp">${esc(S.w.dur.resp)}</textarea>
+    ${saved()}
+  </article>${nav(i,n)}`;
+
+R.apNota = (st, i, n) => `
+  <article class="card">
+    ${moment4(2)}
+    <h2>Comunicamos lo aprendido</h2>
+    <p>La producción final es una <b>nota de divulgación científica de aproximadamente 500 palabras</b>, pensada para la revista digital del proyecto. Cada grupo crea un título propio que resulte atractivo, despierte curiosidad y represente el contenido de la nota.</p>
+    <p>La nota tiene que explicar, con ejemplos:</p>
+    ${ul(['Cómo se utiliza la tecnología nuclear en la conservación de alimentos.','Cómo contribuye al diagnóstico de enfermedades mediante estudios médicos.','Cómo se emplea en tratamientos contra determinados tipos de cáncer.','Qué aportes realiza la ciencia y la tecnología nuclear a la sociedad argentina.'])}
+    <p>Integren información de las lecturas y de la entrevista al especialista. Pueden sumar fotografías, ilustraciones o pequeños recuadros explicativos.</p>
+    <div class="warn">Expliquen cada aplicación por separado: la irradiación de alimentos, los estudios de diagnóstico y los tratamientos médicos no son el mismo procedimiento. Si usan fotos o ilustraciones, tienen que contar con autorización para utilizarlas.</div>
+    <label for="w-titulo">Título de nuestra nota</label>
+    <input class="tx" type="text" id="w-titulo" data-p="w.titulo" value="${esc(S.w.titulo)}">
+    <label for="w-nota">Nuestra nota</label>
+    <textarea id="w-nota" class="big" style="min-height:340px" data-p="w.nota">${esc(S.w.nota)}</textarea>
+    <p class="muted" id="wn" aria-live="polite">${wnText()}</p>
+    <label for="w-ideas">Ideas para fotografías, ilustraciones o recuadros (opcional)</label>
+    <textarea id="w-ideas" data-p="w.ideas">${esc(S.w.ideas)}</textarea>
+    ${saved()}
+  </article>${nav(i,n)}`;
+
+R.apCierre = (st, i, n) => {
+  const m = [];
+  if(S.w.pq.filter(p=>filled(p.q)).length < 2) m.push(['m4-preguntas','Escribir al menos dos preguntas para el especialista']);
+  if(!['apl','exp','ben','resp'].every(k=>filled(S.w.dur[k]))) m.push(['m4-durante','Completar los cuatro registros de la entrevista']);
+  if(!filled(S.w.titulo) || !filled(S.w.nota)) m.push(['m4-nota','Escribir el título y la nota de divulgación']);
+  if(m.length){
+    S.done.m4 = false;
+    return `<article class="card"><h2>Casi terminan la misión</h2><p>Todavía falta:</p>
+      <ul class="pend">${m.map(([id,t])=>`<li>${t} <button class="btn ghost sm" data-jump="${id}">Ir allí</button></li>`).join('')}</ul></article>
+      <div class="nav"><button class="btn ghost" data-go="prev">← Volver</button></div>`;
+  }
+  S.done.m4 = true;
+  return `<article class="card done">
+    <div class="check"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div>
+    <h2>¡Misión 4 completada!</h2>
+    <p style="margin:0 auto 1em">Descubrieron que la tecnología nuclear no se usa solamente para generar electricidad: también tiene aplicaciones en los alimentos y en la medicina. Prepararon preguntas, escucharon a un especialista y comunicaron lo aprendido.</p>
+    <p style="margin:0 auto 1.2em"><b>Guarden su nota:</b> es un material que podrán recuperar para la revista digital de divulgación científica del proyecto.</p>
+    <div class="path" style="text-align:left;margin:18px 0">
+      <div class="node on"><b>Misión 4</b><small><span class="ck">✓ Completada</span></small></div>
+      </div>
+    <button class="btn ghost" data-go="home">Volver al inicio</button>
+  </article>${R.entrega()}`;
+};
+function m4Text(d, L){
+  const w = d.w;
+  if(JSON.stringify(w) === JSON.stringify(blank().w)) return;
+  const a = w.ap || {}, u = w.dur || {};
+  L.push('','MISIÓN 4: LA TECNOLOGÍA NUCLEAR EN NUESTRA VIDA COTIDIANA','','APLICACIONES IDENTIFICADAS','Alimentos (irradiación): '+(a.ali||''),'Salud, estudios médicos con radioisótopos: '+(a.diag||''),'Salud, tratamientos con radiaciones: '+(a.trat||''),'','PREGUNTAS PARA EL ESPECIALISTA');
+  (w.pq||[]).forEach((p,i)=>{ if(filled(p.q)) L.push((i+1)+'. ['+(+p.t === 6 ? 'Otro tema' : TEMAS[+p.t-1] || 'sin tema')+'] '+p.q); });
+  L.push('Guía de entrevista de la clase: '+(w.guia||''),'','DURANTE LA ENTREVISTA','Aplicación que no conocía: '+(u.apl||''),'Explicación científica interesante: '+(u.exp||''),'Beneficio para la sociedad: '+(u.ben||''),'Respuesta que me llamó la atención: '+(u.resp||''),'','NOTA DE DIVULGACIÓN CIENTÍFICA','Título: '+(w.titulo||''),w.nota||'','Ideas para fotografías, ilustraciones o recuadros: '+(w.ideas||''));
+}
+
+/* ---- Menú permanente ---- */
+function renderMenu(){
+  const el = $('#menu'); if(!el) return;
+  const cur = view.home ? 'home' : (view.teacher ? '' : String(view.m));
+  el.innerHTML = `<button data-nav="home"${cur === 'home' ? ' class="on" aria-current="page"' : ''}><span class="n">⌂</span><span class="lg">Inicio del proyecto</span><span class="sh">Inicio</span></button>` +
+    MISSIONS.map((mm,k)=>`<button data-nav="${k}"${cur === String(k) ? ' class="on" aria-current="page"' : ''}><span class="n">${k === MISSIONS.length-1 ? '★' : k+1}</span><span class="lg">${esc(mm.name)}${S.done[mm.id] ? ' <span class="ck">✓</span>' : ''}</span><span class="sh">${esc(mm.short)}${S.done[mm.id] ? ' ✓' : ''}</span></button>`).join('');
+}
+
+/* ---- Misión final: nuestra revista ---- */
+const SECS = [
+  ['chernobyl','Chernobyl: ficción y ciencia','Qué representa la miniserie y qué aprendimos sobre el accidente.'],
+  ['atomo','Del átomo a la electricidad','Cómo funciona una central nuclear y cómo se genera electricidad.'],
+  ['atucha','Una visita a Atucha','Qué descubrimos al conocer una central nuclear.'],
+  ['vida','La tecnología nuclear en nuestra vida cotidiana','Aplicaciones en la alimentación y la salud.'],
+  ['mitos','Mitos y verdades','Investigar afirmaciones frecuentes sobre la energía nuclear y explicar qué hay de cierto, qué es falso y qué necesita ser aclarado. Por ejemplo: ¿Una central nuclear puede explotar como una bomba atómica? ¿Los alimentos irradiados se vuelven radiactivos? ¿La energía nuclear no genera residuos?'],
+  ['debate','La energía nuclear en debate','Presentar beneficios, riesgos, desafíos y diferentes perspectivas sobre el uso de esta tecnología, con información fundamentada para que los lectores construyan sus propias opiniones.'],
+  ['sabias','¿Sabías que...?','Compartir curiosidades y aplicaciones poco conocidas de la tecnología nuclear.'],
+  ['preguntas','Preguntas que nos hacemos','Responder de manera clara y breve preguntas que suelen surgir sobre la energía nuclear.'],
+  ['ciencia','La ciencia en nuestra vida','Mostrar ejemplos concretos de cómo los conocimientos y las tecnologías nucleares están presentes en la alimentación, la medicina y otros ámbitos.']
+];
+const PRODS = [
+  ['m1','Misión 1: Chernobyl','El análisis de las escenas de la miniserie y las preguntas que surgieron al comenzar el proyecto.'],
+  ['m2','Misión 2: Del átomo a la electricidad','La infografía sobre el uranio, la fisión nuclear, el funcionamiento del reactor y la generación de electricidad. La infografía en sí está en Canva o Genially: acá se guardan su plan y su enlace.'],
+  ['m3','Misión 3: Conocemos Atucha','Los registros, observaciones y aprendizajes de la visita a la central nuclear.'],
+  ['m4','Misión 4: La tecnología nuclear en nuestra vida cotidiana','La nota elaborada a partir de la entrevista al especialista, con ejemplos de aplicaciones en la alimentación y la salud.']
+];
+const CHKZ = ['Una portada atractiva','Un índice','Secciones claramente diferenciadas','Artículos, infografías, fotografías e ilustraciones','Recursos visuales que ayuden a comprender los conceptos','Fuentes de información y créditos de los materiales utilizados'];
+const PUBZ = ['Exportamos la revista desde Canva en formato PDF','Subimos el archivo a Issuu','Obtuvimos el enlace de publicación','Generamos un código QR','Compartimos la revista con la comunidad educativa'];
+const REFZ = ['¿Qué idea tenía sobre la energía nuclear al comenzar el proyecto?','¿Qué aprendí que no sabía?','¿Qué actividad me ayudó más a comprender el tema?','¿Qué idea o conocimiento me gustaría compartir con otras personas?','¿Cambió mi manera de pensar sobre la energía nuclear? ¿Por qué?'];
+const chk = (path, on, text) => `<label class="chk"><input type="checkbox" data-pc="${path}" ${on ? 'checked' : ''}><span>${text}</span></label>`;
+const zt = (id, path, val, lbl, cls) => `<label for="${id}">${lbl}</label><textarea id="${id}" ${cls ? 'class="'+cls+'" ' : ''}data-p="${path}">${esc(val)}</textarea>`;
+const zi = (id, path, val, lbl, ph) => `<label for="${id}">${lbl}</label><input class="tx" type="text" id="${id}" data-p="${path}" ${ph ? 'placeholder="'+ph+'" ' : ''}value="${esc(val)}">`;
+const hasProd = k => k === 'm1' ? (S.rows.some(r=>filled(r.a)||filled(r.b)||filled(r.c)) || filled(S.q1) || filled(S.q2)) : k === 'm2' ? Object.keys(S.info).some(x=>filled(S.info[x])) : k === 'm3' ? JSON.stringify(S.v) !== JSON.stringify(blank().v) : JSON.stringify(S.w) !== JSON.stringify(blank().w);
+function prodText(k){
+  if(!hasProd(k)) return '';
+  const L = [];
+  if(k === 'm1'){
+    S.rows.forEach((r,i)=>{ if(filled(r.a)||filled(r.b)||filled(r.c)) L.push('Fila '+(i+1),'- Lo que muestra la miniserie: '+r.a,'- Qué pensamos: '+r.b,'- Qué investigar: '+r.c,''); });
+    L.push('Preguntas de investigación','1. '+S.q1,'2. '+S.q2);
+  }
+  if(k === 'm2'){ const i = S.info; L.push(APT.a+': '+i.a, APT.b+': '+i.b, APT.c+': '+i.c, APT.d+': '+i.d,'Imágenes, esquemas y símbolos: '+i.visual,'Reflexión sobre los límites del modelo: '+i.lim,'Enlace a la infografía: '+i.link); }
+  if(k === 'm3') m3Text(S, L);
+  if(k === 'm4') m4Text(S, L);
+  return L.join('\n').trim();
+}
+
+R.zRecupera = (st, i, n) => `
+  <article class="card">
+    <h2>Misión final: ¡Publicamos nuestra revista científica!</h2>
+    <p style="font:600 1.1rem var(--h);color:#12408a">Del conocimiento a la popularización de la ciencia</p>
+    <h3>Recuperamos nuestro recorrido</h3>
+    <p>Llegó el momento de reunir todo lo que investigamos y aprendimos para compartirlo con otras personas.</p>
+    <p>La revista no es solo juntar los trabajos anteriores: tiene que despertar curiosidad, acercar la ciencia a la vida cotidiana, responder preguntas, revisar ideas equivocadas y promover una mirada crítica e informada sobre un tema que genera controversias y distintas opiniones.</p>
+    <p>Revisen las producciones de cada misión, seleccionen los materiales que quieren publicar y anoten qué hay que corregir. No se trata de copiar y pegar: hay que adaptarlos para un público que no necesariamente conoce el tema.</p>
+    <div class="note">Acá aparece lo que guardaron en este dispositivo. Si trabajaron en otro equipo, esas producciones no se ven.</div>
+  </article>
+  ${PRODS.map(([k,t,d])=>`<article class="card">
+    <h3 style="margin-top:0">${t}</h3>
+    <p class="muted">${d}</p>
+    ${hasProd(k) ? `<details><summary>Ver lo que guardamos</summary><pre style="white-space:pre-wrap;font-family:inherit;margin:8px 0 0">${esc(prodText(k))}</pre></details><button class="btn ghost sm" data-cp="${k}">Copiar este texto</button>` : '<p class="muted"><i>Todavía no hay nada guardado de esta misión en este dispositivo.</i></p>'}
+    ${chk('z.sel.'+k, S.z.sel[k], 'Queremos publicar material de esta misión.')}
+    ${zt('adapt-'+k, 'z.adapt.'+k, S.z.adapt[k], '¿Qué vamos a corregir o adaptar para un público general?')}
+  </article>`).join('')}
+  <article class="card">${saved()}</article>${nav(i,n)}`;
+
+R.zEquipo = (st, i, n) => {
+  const row = ([k,t,d]) => { const s = (S.z.sec||{})[k] || {}; return `<div class="fld"><b>${t}</b><p class="muted" style="margin:4px 0 8px">${d}</p>
+    ${chk('z.sec.'+k+'.inc', s.inc, 'Incluimos esta sección.')}
+    ${zi('sec-'+k, 'z.sec.'+k+'.who', s.who, 'Grupo responsable')}</div>`; };
+  return `
+  <article class="card">
+    <h2>Nos organizamos como equipo editorial</h2>
+    <p>La revista es una producción colectiva de toda la clase. Cada grupo puede hacerse cargo de una sección, pero todos colaboran para que la publicación tenga una identidad común.</p>
+    <p>Estas secciones son orientativas: pueden seleccionarlas, combinarlas o proponer otras.</p>
+    <h3>Secciones que recuperan las misiones</h3>
+    ${SECS.slice(0,4).map(row).join('')}
+    <h3>Secciones para popularizar la ciencia</h3>
+    ${SECS.slice(4).map(row).join('')}
+    <div class="warn"><b>Para “Mitos y verdades” y “La energía nuclear en debate”:</b> contrasten cada afirmación con fuentes confiables y distingan entre hechos comprobados, incertidumbres y opiniones. No se trata de instalar una postura, sino de dar herramientas para pensar críticamente.</div>
+    ${zt('z-otras','z.otras',S.z.otras,'Otras secciones que proponemos (opcional)')}
+    ${zt('z-decis','z.decis',S.z.decis,'Decisiones del equipo editorial: cómo nos organizamos y cómo aseguramos una identidad común')}
+    ${saved()}
+  </article>${nav(i,n)}`;
+};
+
+R.zDiseno = (st, i, n) => `
+  <article class="card">
+    <h2>Diseñamos nuestra revista digital</h2>
+    <p>La revista se diseña en Canva. Decidan entre todos y registren acá las decisiones.</p>
+    <p><a class="btn ghost sm" href="https://www.canva.com" target="_blank" rel="noopener noreferrer">Abrir Canva</a></p>
+    ${zi('z-nombre','z.nombre',S.z.nombre,'Nombre de la revista')}
+    ${zt('z-portada','z.portada',S.z.portada,'Diseño de la portada')}
+    ${zt('z-org','z.org',S.z.org,'Organización de las secciones')}
+    ${zt('z-est','z.estetica',S.z.estetica,'Estética general: tipografías, colores e imágenes')}
+    <div class="note">Mantengan una identidad visual común y usen textos claros, breves y atractivos.</div>
+    <h3>La publicación tiene que incluir</h3>
+    ${CHKZ.map((t,k)=>chk('z.chk.'+k, S.z.chk[k], t)).join('')}
+    ${zt('z-fuentes','z.fuentes',S.z.fuentes,'Fuentes de información y créditos (con enlaces, autores y fechas)')}
+    ${chk('z.auth', S.z.auth, 'Tenemos autorización para usar las fotografías, imágenes y datos personales que aparecen en la revista.')}
+    ${saved()}
+  </article>${nav(i,n)}`;
+
+R.zPublica = (st, i, n) => `
+  <article class="card">
+    <h2>Publicamos y compartimos</h2>
+    <p>Cuando la revista esté terminada en Canva, se exporta como PDF y se publica en Issuu para poder recorrerla pasando las páginas.</p>
+    <ol class="qs">
+      <li><b>Exportar desde Canva:</b> usen la opción de compartir o descargar y elijan el formato PDF.</li>
+      <li><b>Subir a Issuu:</b> ingresen con la cuenta que definan junto con su docente, carguen el PDF y esperen a que se procese.</li>
+      <li><b>Obtener el enlace:</b> una vez publicada la revista, copien su enlace.</li>
+      <li><b>Generar un código QR:</b> con ese enlace, creen un código QR y prueben con un celular que abra la revista antes de compartirlo.</li>
+    </ol>
+    <p class="muted">Los nombres exactos de los botones pueden cambiar. Si algo no aparece, pidan ayuda a su docente.</p>
+    <p><a class="btn ghost sm" href="https://issuu.com" target="_blank" rel="noopener noreferrer">Abrir Issuu</a><a class="btn ghost sm" href="https://bookcreator.com" target="_blank" rel="noopener noreferrer">Abrir Book Creator</a></p>
+    <div class="note"><b>Alternativa:</b> si no es posible usar Issuu, pueden explorar Book Creator para hacer una publicación digital.</div>
+    <div class="warn">La publicación y la difusión tienen que respetar las autorizaciones para usar fotografías, imágenes y datos personales de las personas participantes.</div>
+    ${zi('z-link','z.pub.link',S.z.pub.link,'Enlace de publicación de nuestra revista','https://')}
+    ${zi('z-alt','z.pub.alt',S.z.pub.alt,'Enlace de la publicación alternativa, si la hubo (opcional)','https://')}
+    <h3>Nuestro avance</h3>
+    ${PUBZ.map((t,k)=>chk('z.pub.steps.'+k, S.z.pub.steps[k], t)).join('')}
+    ${saved()}
+  </article>${nav(i,n)}`;
+
+R.zReflexion = (st, i, n) => `
+  <article class="card">
+    <h2>Cerramos nuestro recorrido</h2>
+    <p>Respondé de manera individual:</p>
+    ${REFZ.map((q,k)=>zt('zr'+k,'z.ref.'+k,S.z.ref[k],q,'big')).join('')}
+    ${saved()}
+  </article>
+  <div class="nav"><button class="btn ghost" data-go="prev">← Volver</button><button class="btn" data-go="next">Terminar la misión →</button></div>`;
+
+R.zCierre = (st, i, n) => {
+  const m = [];
+  if(!filled(S.z.nombre)) m.push(['m5-diseno','Elegir el nombre de la revista']);
+  if(!filled(S.z.pub.link)) m.push(['m5-publicamos','Pegar el enlace de publicación de la revista']);
+  if(!S.z.ref.every(filled)) m.push(['m5-reflexion','Responder las cinco preguntas de reflexión']);
+  if(m.length){
+    S.done.m5 = false;
+    return `<article class="card"><h2>Casi terminan el recorrido</h2><p>Todavía falta:</p>
+      <ul class="pend">${m.map(([id,t])=>`<li>${t} <button class="btn ghost sm" data-jump="${id}">Ir allí</button></li>`).join('')}</ul></article>
+      <div class="nav"><button class="btn ghost" data-go="prev">← Volver</button></div>`;
+  }
+  S.done.m5 = true;
+  return `<article class="card done">
+    <div class="check"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div>
+    <h2>¡Misión final completada!</h2>
+    <p style="margin:0 auto 1em">Reunieron lo que investigaron, lo adaptaron para otras personas y publicaron su revista científica para la comunidad educativa.</p>
+    <p style="margin:0 auto 1.2em">Comunicar la ciencia es también ayudar a otras personas a preguntar, comprender y pensar con ideas fundamentadas. <b>¡Gracias por ser parte de este recorrido, investigadores e investigadoras!</b></p>
+    <button class="btn ghost" data-go="home">Volver al inicio</button>
+  </article>${R.entrega()}`;
+};
+function zText(d, L){
+  const z = d.z;
+  if(JSON.stringify(z) === JSON.stringify(blank().z)) return;
+  const sel = PRODS.filter(([k])=>(z.sel||{})[k]).map(([k,t])=>t+((z.adapt||{})[k] ? ' (a corregir o adaptar: '+z.adapt[k]+')' : ''));
+  L.push('','MISIÓN FINAL: ¡PUBLICAMOS NUESTRA REVISTA CIENTÍFICA!','Producciones que queremos publicar: '+(sel.join('; ')||''),'Nombre de la revista: '+(z.nombre||''),'Portada: '+(z.portada||''),'Organización de las secciones: '+(z.org||''),'Estética: '+(z.estetica||''),'Secciones elegidas:');
+  SECS.forEach(([k,t])=>{ const s = (z.sec||{})[k] || {}; if(s.inc) L.push('- '+t+(s.who ? ' (responsables: '+s.who+')' : '')); });
+  L.push('Otras secciones: '+(z.otras||''),'Decisiones editoriales: '+(z.decis||''),'Fuentes y créditos: '+(z.fuentes||''),'Autorizaciones confirmadas: '+(z.auth ? 'sí' : 'no'),'Enlace de publicación: '+((z.pub||{}).link||''),'Enlace alternativo: '+((z.pub||{}).alt||''),'','REFLEXIÓN FINAL');
+  REFZ.forEach((q,i)=>L.push(q+' '+((z.ref||[])[i]||'')));
+}
+
+/* ---- Compartir y descargar ---- */
+function answersText(d){
+  const L = ['ENERGÍA NUCLEAR: RESPUESTAS DE LOS ESTUDIANTES','Nombre: '+(d.who||''),'Curso o grupo: '+(d.curso||''),'','MISIÓN 1: DESARMANDO LA FICCIÓN','','CUADRO COMPARATIVO'];
+  (d.rows||[]).forEach((r,i)=>L.push('Fila '+(i+1),'- Lo que muestra o afirma la miniserie: '+r.a,'- Qué pensamos sobre esa representación: '+r.b,'- Qué necesitamos investigar: '+r.c,''));
+  L.push('PREGUNTAS DE INVESTIGACIÓN','1. '+d.q1,'2. '+d.q2,'','MI PUNTO DE PARTIDA','Qué sabía antes: '+d.r1,'Qué idea de la serie me llamó la atención: '+d.r2,'Qué me interesa descubrir: '+d.r3);
+  const nk = Object.keys(d.notes||{}).filter(k=>filled(d.notes[k]) && SCENES[k]);
+  if(nk.length){ L.push('','NOTAS SOBRE LAS ESCENAS'); nk.forEach(k=>L.push(SCENES[k].title+': '+d.notes[k])); }
+  const i = d.info || {};
+  if(Object.keys(i).some(k=>filled(i[k])) || (d.checks||[]).some(Boolean)){
+    L.push('','MISIÓN 2: DEL ÁTOMO A LA RED ELÉCTRICA (PLAN DE LA INFOGRAFÍA)','A. Del uranio al combustible nuclear: '+(i.a||''),'B. ¿Qué sucede dentro del reactor?: '+(i.b||''),'C. De la energía nuclear a la electricidad: '+(i.c||''),'D. Límites del modelo: '+(i.d||''),'Imágenes, esquemas, flechas y símbolos: '+(i.visual||''),'Reflexión sobre los límites del modelo: '+(i.lim||''),'Enlace a la infografía: '+(i.link||''),'Lista de verificación: '+(d.checks||[]).filter(Boolean).length+' de 8 puntos marcados');
+  }
+  if(d.v) m3Text(d, L);
+  if(d.w) m4Text(d, L);
+  if(d.z) zText(d, L);
+  return L.join('\n');
+}
+const csvCell = v => '"'+String(v ?? '').replace(/"/g,'""')+'"';
+function answersCSV(list){
+  const out = [['Nombre','Curso o grupo','Fila','Lo que muestra la miniserie','Qué pensamos','Qué investigar','Pregunta 1','Pregunta 2','Qué sabía antes','Idea que me llamó la atención','Qué quiero descubrir','M2 A: del uranio al combustible','M2 B: dentro del reactor','M2 C: a la electricidad','M2 D: límites del modelo','M2 imágenes y símbolos','M2 reflexión sobre límites','M2 enlace a la infografía','M2 lista de verificación','M3 instalación visitada','M3 preguntas elegidas','M3 bitácora','M3 material para la revista','M4 título de la nota','M4 nota de divulgación','Final: nombre de la revista','Final: enlace de publicación'].map(csvCell).join(',')];
+  list.forEach(d=>(d.rows&&d.rows.length ? d.rows : [{a:'',b:'',c:''}]).forEach((r,i)=>out.push([d.who,d.curso,i+1,r.a,r.b,r.c,d.q1,d.q2,d.r1,d.r2,d.r3,(d.info||{}).a,(d.info||{}).b,(d.info||{}).c,(d.info||{}).d,(d.info||{}).visual,(d.info||{}).lim,(d.info||{}).link,(d.checks||[]).filter(Boolean).length+' de 8',(d.v||{}).site,((d.v||{}).pre||[]).filter(Boolean).join(' | '),(d.v||{}).bit,magText(d.v),(d.w||{}).titulo,(d.w||{}).nota,(d.z||{}).nombre,((d.z||{}).pub||{}).link].map(csvCell).join(','))));
+  return '\ufeff'+out.join('\r\n');
+}
+const fname = ext => 'respuestas-' + ((S.who||'respuestas').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'') || 'respuestas') + '.' + ext;
+async function saveFile(name, text){
+  if(!DL){
+    try{ const b = new Blob([text], {type:'text/plain;charset=utf-8'}), u = URL.createObjectURL(b), a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(u), 1000); toast('Archivo listo'); }
+    catch(err){ toast('No se pudo descargar. Usá “Copiar mis respuestas”.'); }
+    return;
+  }
+  try{ await DL.save({filename:name, data:text}); toast('Archivo listo'); }
+  catch(err){ if(err && err.code === 'declined') return; toast('No se pudo descargar. Probá con “Copiar mis respuestas”.'); }
+}
+async function copyAnswers(){
+  try{ await navigator.clipboard.writeText(answersText(S)); toast('Respuestas copiadas'); }
+  catch(err){ toast('No se pudo copiar desde este navegador'); }
+}
+function setMsg(t){ const el = $('#sendmsg'); if(el) el.textContent = t; }
+async function sendToTeacher(){
+  if(!filled(S.who)){ toast('Escribí tu nombre antes de enviar'); const w = $('#who'); if(w) w.focus(); return; }
+  try{
+    const id = await USER.id();
+    await DB.doc('entregas/'+id).set({who:S.who, curso:S.curso, rows:S.rows, q1:S.q1, q2:S.q2, r1:S.r1, r2:S.r2, r3:S.r3, notes:S.notes, info:S.info, checks:S.checks, v:S.v, w:S.w, z:S.z, sentAt:Date.now()});
+    S.sentAt = Date.now(); persist(); refreshShare(); toast('Trabajo enviado');
+  }catch(err){ setMsg('No se pudo enviar. Descargá el archivo y entregalo a tu docente.'); }
+}
+R.entrega = () => `
+  <article class="card">
+    <h2>Entregá tu trabajo</h2>
+    <p>Completá tus datos y elegí cómo compartir tus respuestas con tu docente.</p>
+    <label for="who">Nombre y apellido (o integrantes del grupo)</label>
+    <input class="tx" type="text" id="who" data-k="who" autocomplete="name" value="${esc(S.who)}">
+    <label for="curso">Curso y división</label>
+    <input class="tx" type="text" id="curso" data-k="curso" value="${esc(S.curso)}">
+    <p style="margin-top:18px"><span id="sendbox"></span></p>
+    <p><button class="btn ghost" data-dl="txt">Descargar mis respuestas (.txt)</button><button class="btn ghost" data-dl="csv">Descargar el cuadro (.csv)</button><button class="btn ghost" data-copy="1">Copiar mis respuestas</button></p>
+    <p class="muted" id="sendmsg" aria-live="polite"></p>
+  </article>`;
+R.teacher = () => `
+  <article class="card"><h2>Panel docente</h2>
+    <p class="muted" id="tmsg">Cargando entregas…</p><div id="tlist"></div>
+    <div class="nav"><button class="btn ghost" data-go="home">← Inicio</button><button class="btn" data-tdl="1">Descargar todas (.csv)</button></div></article>`;
+async function loadTeacher(){
+  const msg = $('#tmsg'), box = $('#tlist');
+  if(!DB){ msg.textContent = 'El panel no está disponible en esta sesión.'; return; }
+  try{
+    const snap = await DB.collection('entregas').get();
+    ENTREGAS = snap.docs.map(d => d.data()).sort((a,b)=>String(a.who).localeCompare(String(b.who)));
+    msg.textContent = ENTREGAS.length ? ENTREGAS.length + ' entregas recibidas' : 'Todavía no hay entregas.';
+    box.textContent = '';
+    ENTREGAS.forEach(d=>{
+      const det = document.createElement('details'), sm = document.createElement('summary'), pre = document.createElement('pre');
+      sm.textContent = (d.who || '(sin nombre)') + (d.curso ? ' · ' + d.curso : '');
+      pre.style.cssText = 'white-space:pre-wrap;font-family:inherit'; pre.textContent = answersText(d);
+      det.append(sm, pre); box.append(det);
+    });
+  }catch(err){ msg.textContent = 'No se pudieron leer las entregas. Solo la cuenta propietaria o editora puede verlas.'; }
+}
+function refreshShare(){
+  const box = $('#sendbox');
+  if(box) box.innerHTML = (DB && USER) ? '<button class="btn" data-send="1">Enviar a mi docente</button>' : '<span class="muted">El envío directo no está disponible en esta sesión. Descargá tu archivo y entregalo a tu docente.</span>';
+  const tb = $('#tbtn'); if(tb) tb.hidden = !(DB && CAN_EDIT);
+  const m = $('#sendmsg'); if(m && S.sentAt) m.textContent = 'Último envío: ' + new Date(S.sentAt).toLocaleString('es-AR') + '. Podés volver a enviar si cambiás algo.';
+}
+
+/* ============ 8. INICIO ============ */
+load();
+(function init(){
+  const h = location.hash.slice(1); let found = null;
+  MISSIONS.forEach((mm,mi)=>{ const k = mm.steps.findIndex(s=>s.id===h); if(k > 0 || (k === 0 && mi > 0)) found = {m:mi, s:k}; });
+  view = found || {home:true};
+  render();
+})();
+(async function caps(){
+  if(typeof claude === 'undefined') return;
+  try{ DL = await claude.use('downloads'); }catch(e){}
+  try{ DB = await claude.use('db'); USER = await claude.use('user'); if(USER) CAN_EDIT = await USER.canEdit(); }catch(e){ DB = null; }
+  refreshShare();
+})();
+</script>
+</body>
+</html>
